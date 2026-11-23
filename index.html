@@ -213,7 +213,7 @@
       });
       let sh = '<table><tr><th>الترتيب</th><th>اسم القسم</th><th>الخيارات</th><th>تحكم</th></tr>';
       secs.forEach((s, idx) => {
-        sh += `<tr><td><button class="btn-sm sec" onclick="window.mvSec(${idx},-1)">▲</button><button class="btn-sm sec" onclick="window.mvSec(${idx},1)">▼</button></td><td><b>${s.title}</b></td><td>${s.options.join('، ')}</td><td><button class="btn-sm btn-del" onclick="window.delSec('${s.id}')">حذف</button></td></tr>`;
+        sh += `<tr><td><button class="btn-sm sec" onclick="window.mvSec(${idx},-1)">▲</button><button class="btn-sm sec" onclick="window.mvSec(${idx},1)">▼</button></td><td><b>${s.title}</b></td><td>${s.options.join('، ')}</td><td><button class="btn-sm" onclick="window.editSec('${s.id}')">تعديل</button><button class="btn-sm btn-del" onclick="window.delSec('${s.id}')">حذف</button></td></tr>`;
       });
       v.innerHTML = `<div class="card"><h3>${icons.adm} الثيم والخلفية</h3>
         <div class="color-row">
@@ -228,18 +228,33 @@
         <button class="btn-sm" onclick="window.saveCfg({bgImg:document.getElementById('bg-url').value.trim()})">تطبيق الخلفية</button>
         <button class="btn-sm btn-del" onclick="document.getElementById('bg-url').value='';window.saveCfg({bgImg:''})">إزالة الخلفية</button>
       </div>
-      <div class="card"><h3>${icons.def} ترتيب وحذف الأقسام</h3>${sh}</table><hr><h4>إضافة قسم جديد:</h4><input id="ns" placeholder="اسم القسم"><input id="no" placeholder="الخيارات مفصولة بفاصلة"><button id="as">إضافة القسم</button></div>
+      <div class="card"><h3>${icons.def} ترتيب وتعديل وحذف الأقسام</h3>${sh}</table><hr><h4>إضافة قسم جديد:</h4><input id="ns" placeholder="اسم القسم"><input id="no" placeholder="الخيارات مفصولة بفاصلة"><button id="as">إضافة القسم</button></div>
       <div class="card"><h3>${icons.cli} إدارة الأعضاء والصلاحيات</h3>${uh}</table></div>`;
 
       document.getElementById('as').onclick = async () => {
         const title = document.getElementById('ns').value.trim(), opts = document.getElementById('no').value.trim();
         if(!title || !opts) return alert('أكمل اسم القسم والخيارات');
         const id = 's_' + Date.now();
-        await setDoc(doc(db, 'sections', id), { id, title, options: opts.split(','), order: secs.length + 1 });
+        await setDoc(doc(db, 'sections', id), { id, title, options: opts.split(',').map(x => x.trim()), order: secs.length + 1 });
         await renderMenu(); showAdm();
       };
     });
   }
+
+  window.editSec = async (id) => {
+    const s = secs.find(x => x.id === id);
+    if(!s) return;
+    const newTitle = prompt('تعديل اسم القسم:', s.title);
+    if(newTitle === null || !newTitle.trim()) return;
+    const newOpts = prompt('تعديل الخيارات (مفصولة بفاصلة):', s.options.join(', '));
+    if(newOpts === null || !newOpts.trim()) return;
+    await updateDoc(doc(db, 'sections', id), {
+      title: newTitle.trim(),
+      options: newOpts.split(',').map(x => x.trim()).filter(Boolean)
+    });
+    await renderMenu();
+    showAdm();
+  };
 
   window.saveCfg = async (part) => { applyStyle(part); await setDoc(doc(db, 'settings', 'theme'), cfg); };
   window.delSec = async (id) => { if(!confirm('هل أنت متأكد من حذف هذا القسم؟')) return; await deleteDoc(doc(db, 'sections', id)); await renderMenu(); showAdm(); };
@@ -258,3 +273,4 @@
 </script>
 </body>
 </html>
+
