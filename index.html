@@ -101,7 +101,6 @@
   </div>
   <div class="main" id="view"></div>
 </div>
-
 <script type="module">
   const gf = "https://fonts.googleapis" + ".com/css2?family=Tajawal:wght@400;500;700;800&display=swap";
   document.getElementById('g-fonts').textContent = `@import url('${gf}');`;
@@ -176,10 +175,7 @@
   };
 
   onAuthStateChanged(auth, async (u) => {
-    try {
-      const tDoc = await getDoc(doc(db, 'settings', 'theme'));
-      if(tDoc.exists()) applyStyle(tDoc.data());
-    } catch(e) {}
+    try { const tDoc = await getDoc(doc(db, 'settings', 'theme')); if(tDoc.exists()) applyStyle(tDoc.data()); } catch(e) {}
     if(!u) { document.getElementById('auth').style.display='flex'; document.getElementById('app').style.display='none'; return; }
     const d = await getDoc(doc(db, 'users', u.uid));
     if(!d.exists()) { document.getElementById('auth').style.display='flex'; return; }
@@ -211,7 +207,6 @@
     if(m.firstChild) m.firstChild.click();
     else document.getElementById('view').innerHTML = '<div class="card"><h3>مرحباً بك في F-plus</h3><p>لا توجد أقسام مفعلة حالياً.</p></div>';
   }
-
   async function showSec(s) {
     const v = document.getElementById('view');
     const opts = (s.options && s.options.length) ? s.options : ['عام'];
@@ -221,21 +216,13 @@
       let usersOpts = '<option value="all">📢 جميع الأعضاء</option>';
       uSnap.forEach(x => {
         const d = x.data();
-        if (d.role !== 'admin' && d.status === 'active') {
-          usersOpts += `<option value="${x.id}">👤 ${d.fullName}</option>`;
-        }
+        if (d.role !== 'admin' && d.status === 'active') usersOpts += `<option value="${x.id}">👤 ${d.fullName}</option>`;
       });
 
       v.innerHTML = `<div class="card"><h3>${icons[s.id] || icons.def} ${s.title} (إرسال جديد)</h3>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <div>
-            <label style="font-size:13px;color:#64748b;">التفرع / التصنيف:</label>
-            <select id="t">${opts.map(o=>`<option>${o}</option>`).join('')}</select>
-          </div>
-          <div>
-            <label style="font-size:13px;color:#64748b;">توجيه الإرسال إلى:</label>
-            <select id="to-user">${usersOpts}</select>
-          </div>
+          <div><label style="font-size:13px;color:#64748b;">التفرع:</label><select id="t">${opts.map(o=>`<option>${o}</option>`).join('')}</select></div>
+          <div><label style="font-size:13px;color:#64748b;">المستلم:</label><select id="to-user">${usersOpts}</select></div>
         </div>
         <input id="ti" placeholder="العنوان الرئيسي">
         <textarea id="de" rows="3" placeholder="اكتب التفاصيل هنا..."></textarea>
@@ -248,14 +235,8 @@
         const toId = sel.value;
         const toName = sel.options[sel.selectedIndex].text.replace(/^[^\s]+\s/, '');
         await addDoc(collection(db, 'records'), {
-          sec: s.id,
-          type: document.getElementById('t').value,
-          title: document.getElementById('ti').value,
-          details: document.getElementById('de').value,
-          by: me.fullName,
-          to: toId,
-          toName: toId === 'all' ? 'الجميع' : toName,
-          time: Date.now()
+          sec: s.id, type: document.getElementById('t').value, title: document.getElementById('ti').value,
+          details: document.getElementById('de').value, by: me.fullName, to: toId, toName: toId === 'all' ? 'الجميع' : toName, time: Date.now()
         });
         showSec(s);
       };
@@ -267,49 +248,24 @@
       let rows = [];
       r.forEach(x => {
         const d = x.data();
-        if (d.sec === s.id) {
-          const isForAll = !d.to || d.to === 'all';
-          const isForMe = d.to === me.uid;
-          if (me.role === 'admin' || isForAll || isForMe) {
-            rows.push({ id: x.id, ...d });
-          }
-        }
+        if (d.sec === s.id && (me.role === 'admin' || !d.to || d.to === 'all' || d.to === me.uid)) rows.push({ id: x.id, ...d });
       });
       rows.sort((a, b) => (b.time || 0) - (a.time || 0));
 
       let h = `<table><tr><th>التفرع</th><th>البيان والتفاصيل</th>${me.role === 'admin' ? '<th>المستلم</th><th>حذف</th>' : '<th>المرسل</th>'}</tr>`;
       rows.forEach(d => {
-        h += `<tr>
-          <td><span style="background:#e2e8f0;padding:3px 10px;border-radius:12px;font-size:12px;">${d.type}</span></td>
+        h += `<tr><td><span style="background:#e2e8f0;padding:3px 10px;border-radius:12px;font-size:12px;">${d.type}</span></td>
           <td><b>${d.title}</b><br><small style="color:#64748b;">${d.details}</small></td>
-          ${me.role === 'admin'
-            ? `<td><span style="background:${(!d.to||d.to==='all')?'#dbeafe':'#fef3c7'};color:${(!d.to||d.to==='all')?'#1e40af':'#92400e'};padding:3px 10px;border-radius:12px;font-size:12px;">${d.toName || 'الجميع'}</span></td>
-               <td><button class="btn-sm btn-del" onclick="window.delRec('${d.id}', '${s.id}')">حذف</button></td>`
-            : `<td>${d.by}</td>`
-          }
-        </tr>`;
+          ${me.role === 'admin' ? `<td><span style="background:${(!d.to||d.to==='all')?'#dbeafe':'#fef3c7'};color:${(!d.to||d.to==='all')?'#1e40af':'#92400e'};padding:3px 10px;border-radius:12px;font-size:12px;">${d.toName || 'الجميع'}</span></td><td><button class="btn-sm btn-del" onclick="window.delRec('${d.id}', '${s.id}')">حذف</button></td>` : `<td>${d.by}</td>`}</tr>`;
       });
-      document.getElementById('ls').innerHTML = rows.length ? (h + '</table>') : '<p style="text-align:center;color:#94a3b8;padding:15px;">لا توجد بيانات معروضة في هذا القسم حالياً.</p>';
+      document.getElementById('ls').innerHTML = rows.length ? (h + '</table>') : '<p style="text-align:center;color:#94a3b8;padding:15px;">لا توجد بيانات معروضة حالياً.</p>';
     });
   }
 
-  window.delRec = async (recId, secId) => {
-    if(!confirm('هل تريد حذف هذا السجل؟')) return;
-    await deleteDoc(doc(db, 'records', recId));
-    const s = secs.find(x => x.id === secId);
-    if(s) showSec(s);
-  };
-
+  window.delRec = async (recId, secId) => { if(!confirm('حذف هذا السجل؟')) return; await deleteDoc(doc(db, 'records', recId)); const s = secs.find(x => x.id === secId); if(s) showSec(s); };
   let draftOpts = [];
-  window.renderDraftOpts = () => {
-    const box = document.getElementById('draft-tags');
-    if(!box) return;
-    box.innerHTML = draftOpts.map((o, i) => `<span style="display:inline-flex;align-items:center;gap:6px;background:var(--primary);color:#fff;padding:5px 12px;border-radius:20px;font-size:13px;margin:4px;">${o} <b style="cursor:pointer;" onclick="window.removeDraftOpt(${i})">×</b></span>`).join('') || '<small style="color:#94a3b8;">لم تُضف تفرعات بعد...</small>';
-  };
-  window.addDraftOpt = () => {
-    const inp = document.getElementById('no-input');
-    if(inp && inp.value.trim()) { draftOpts.push(inp.value.trim()); inp.value = ''; window.renderDraftOpts(); }
-  };
+  window.renderDraftOpts = () => { const box = document.getElementById('draft-tags'); if(box) box.innerHTML = draftOpts.map((o, i) => `<span style="display:inline-flex;align-items:center;gap:6px;background:var(--primary);color:#fff;padding:5px 12px;border-radius:20px;font-size:13px;margin:4px;">${o} <b style="cursor:pointer;" onclick="window.removeDraftOpt(${i})">×</b></span>`).join('') || '<small style="color:#94a3b8;">لم تُضف تفرعات بعد...</small>'; };
+  window.addDraftOpt = () => { const inp = document.getElementById('no-input'); if(inp && inp.value.trim()) { draftOpts.push(inp.value.trim()); inp.value = ''; window.renderDraftOpts(); } };
   window.removeDraftOpt = (i) => { draftOpts.splice(i, 1); window.renderDraftOpts(); };
 
   function showAdm() {
@@ -321,59 +277,26 @@
         const ch = secs.map(s => `<label style="margin-left:8px;"><input type="checkbox" style="width:auto" ${d.allowedSections?.includes(s.id)?'checked':''} onchange="window.tg('${x.id}','${s.id}',this.checked)">${s.title}</label>`).join('');
         uh += `<tr><td>${d.fullName}</td><td>${d.status==='active'?'<span style="color:#10b981;font-weight:bold;">مفعل</span>':'<span style="color:#f59e0b;">معلق</span>'}</td><td>${ch}</td><td>${d.status==='pending'?`<button class="btn-sm" onclick="window.ap('${x.id}')">تفعيل</button>`:''}</td></tr>`;
       });
-
       let secCards = secs.map((s, idx) => {
-        const tagsHtml = (s.options || []).map((opt, oIdx) => `
-          <span style="display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 12px;border-radius:20px;font-size:13px;margin:4px;">
-            <span style="cursor:pointer;" title="تعديل" onclick="window.editOpt('${s.id}', ${oIdx})">${opt} ✎</span>
-            <b style="color:#ef4444;cursor:pointer;margin-right:4px;" title="حذف" onclick="window.delOpt('${s.id}', ${oIdx})">×</b>
-          </span>`).join('');
-
-        return `<div style="border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-bottom:14px;background:${s.disabled?'#f8fafc':'#fff'};opacity:${s.disabled?'0.75':'1'};">
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid #f1f5f9;padding-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <button class="btn-sm sec" onclick="window.mvSec(${idx},-1)">▲</button>
-              <button class="btn-sm sec" onclick="window.mvSec(${idx},1)">▼</button>
-              <input id="title-${s.id}" value="${s.title}" style="width:180px;margin:0;padding:6px 10px;font-weight:bold;">
-              <button class="btn-sm" onclick="window.saveSecTitle('${s.id}')">حفظ الاسم</button>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <button class="btn-sm" style="background:${s.disabled?'#10b981':'#f59e0b'};" onclick="window.toggleSecStatus('${s.id}', ${!s.disabled})">${s.disabled?'تفعيل القسم':'تعطيل القسم'}</button>
-              <button class="btn-sm btn-del" onclick="window.delSec('${s.id}')">حذف نهائي</button>
-            </div>
-          </div>
-          <div style="margin-top:12px;">
-            <div style="font-size:13px;color:#64748b;margin-bottom:6px;"><b>التفرعات الداخلية للقسم:</b></div>
-            <div style="margin-bottom:10px;">${tagsHtml || '<small style="color:#94a3b8;">لا توجد تفرعات</small>'}</div>
-            <div style="display:flex;gap:8px;max-width:400px;">
-              <input id="new-opt-${s.id}" placeholder="أضف تفرع جديد هنا..." style="margin:0;padding:7px 12px;">
-              <button class="btn-sm" style="margin:0;white-space:nowrap;" onclick="window.addOpt('${s.id}')">+ إضافة</button>
-            </div>
-          </div>
-        </div>`;
+        const tagsHtml = (s.options || []).map((opt, oIdx) => `<span style="display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 12px;border-radius:20px;font-size:13px;margin:4px;"><span style="cursor:pointer;" onclick="window.editOpt('${s.id}', ${oIdx})">${opt} ✎</span><b style="color:#ef4444;cursor:pointer;margin-right:4px;" onclick="window.delOpt('${s.id}', ${oIdx})">×</b></span>`).join('');
+        return `<div style="border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-bottom:14px;background:${s.disabled?'#f8fafc':'#fff'};opacity:${s.disabled?'0.75':'1'};"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid #f1f5f9;padding-bottom:10px;"><div style="display:flex;align-items:center;gap:8px;"><button class="btn-sm sec" onclick="window.mvSec(${idx},-1)">▲</button><button class="btn-sm sec" onclick="window.mvSec(${idx},1)">▼</button><input id="title-${s.id}" value="${s.title}" style="width:180px;margin:0;padding:6px 10px;font-weight:bold;"><button class="btn-sm" onclick="window.saveSecTitle('${s.id}')">حفظ الاسم</button></div><div style="display:flex;align-items:center;gap:8px;"><button class="btn-sm" style="background:${s.disabled?'#10b981':'#f59e0b'};" onclick="window.toggleSecStatus('${s.id}', ${!s.disabled})">${s.disabled?'تفعيل القسم':'تعطيل القسم'}</button><button class="btn-sm btn-del" onclick="window.delSec('${s.id}')">حذف نهائي</button></div></div><div style="margin-top:12px;"><div style="font-size:13px;color:#64748b;margin-bottom:6px;"><b>التفرعات الداخلية:</b></div><div style="margin-bottom:10px;">${tagsHtml || '<small style="color:#94a3b8;">لا توجد تفرعات</small>'}</div><div style="display:flex;gap:8px;max-width:400px;"><input id="new-opt-${s.id}" placeholder="تفرع جديد..." style="margin:0;padding:7px 12px;"><button class="btn-sm" style="margin:0;white-space:nowrap;" onclick="window.addOpt('${s.id}')">+ إضافة</button></div></div></div>`;
       }).join('');
+      v.innerHTML = `<div class="card"><h3>${icons.adm} الثيم والخلفية</h3><div class="color-row"><span><b>لون التطبيق:</b></span><button class="color-dot" style="background:#2563eb" onclick="window.saveCfg({primary:'#2563eb',side:'#0f172a',bg:'#f1f5f9'})"></button><button class="color-dot" style="background:#059669" onclick="window.saveCfg({primary:'#059669',side:'#064e3b',bg:'#ecfdf5'})"></button><button class="color-dot" style="background:#7c3aed" onclick="window.saveCfg({primary:'#7c3aed',side:'#2e1065',bg:'#f5f3ff'})"></button><button class="color-dot" style="background:#334155" onclick="window.saveCfg({primary:'#334155',side:'#090d16',bg:'#e2e8f0'})"></button></div><div style="display:flex;gap:8px;max-width:500px;"><input id="bg-url" value="${cfg.bgImg||''}" placeholder="bg.jpeg" style="margin:0;"><button class="btn-sm" style="margin:0;" onclick="window.saveCfg({bgImg:document.getElementById('bg-url').value.trim()})">تطبيق</button><button class="btn-sm btn-del" style="margin:0;" onclick="document.getElementById('bg-url').value='';window.saveCfg({bgImg:''})">إزالة</button></div></div><div class="card"><h3>${icons.def} إنشاء قسم جديد بتفرعاته</h3><div style="display:grid;gap:10px;max-width:550px;"><input id="ns" placeholder="اسم القسم الجديد" style="margin:0;"><div style="display:flex;gap:8px;"><input id="no-input" placeholder="اسم التفرع" style="margin:0;"><button type="button" class="btn-sm sec" style="margin:0;" onclick="window.addDraftOpt()">+ إضافة</button></div><div id="draft-tags" style="padding:8px;background:#f8fafc;border-radius:10px;border:1px dashed #cbd5e1;"></div><button id="as">حفظ واعتماد القسم</button></div></div><div class="card"><h3>📂 إدارة الأقسام والتفرعات</h3>${secCards}</div><div class="card"><h3>${icons.cli} إدارة الأعضاء</h3>${uh}</table></div>`;
+      window.renderDraftOpts();
+      document.getElementById('as').onclick = async () => { const title = document.getElementById('ns').value.trim(); if(!title) return alert('أدخل اسم القسم'); const id = 's_' + Date.now(); await setDoc(doc(db, 'sections', id), { id, title, options: draftOpts.length ? [...draftOpts] : ['عام'], order: secs.length + 1, disabled: false }); draftOpts = []; await renderMenu(); showAdm(); };
+    });
+  }
 
-      v.innerHTML = `<div class="card"><h3>${icons.adm} الثيم والخلفية</h3>
-        <div class="color-row">
-          <span><b>لون التطبيق:</b></span>
-          <button class="color-dot" title="أزرق رسمي" style="background:#2563eb" onclick="window.saveCfg({primary:'#2563eb',side:'#0f172a',bg:'#f1f5f9'})"></button>
-          <button class="color-dot" title="أخضر زمردي" style="background:#059669" onclick="window.saveCfg({primary:'#059669',side:'#064e3b',bg:'#ecfdf5'})"></button>
-          <button class="color-dot" title="بنفسجي عصري" style="background:#7c3aed" onclick="window.saveCfg({primary:'#7c3aed',side:'#2e1065',bg:'#f5f3ff'})"></button>
-          <button class="color-dot" title="داكن كلاسيكي" style="background:#334155" onclick="window.saveCfg({primary:'#334155',side:'#090d16',bg:'#e2e8f0'})"></button>
-        </div>
-        <p style="margin-bottom:4px;"><b>خلفية التطبيق:</b></p>
-        <div style="display:flex;gap:8px;max-width:500px;">
-          <input id="bg-url" value="${cfg.bgImg||''}" placeholder="bg.jpeg" style="margin:0;">
-          <button class="btn-sm" style="margin:0;white-space:nowrap;" onclick="window.saveCfg({bgImg:document.getElementById('bg-url').value.trim()})">تطبيق</button>
-          <button class="btn-sm btn-del" style="margin:0;white-space:nowrap;" onclick="document.getElementById('bg-url').value='';window.saveCfg({bgImg:''})">إزالة</button>
-        </div>
-      </div>
-
-      <div class="card"><h3>${icons.def} إنشاء قسم جديد بتفرعاته</h3>
-        <div style="display:grid;gap:10px;max-width:550px;">
-          <input id="ns" placeholder="اسم القسم الجديد (مثلاً: المشاريع)" style="margin:0;">
-          <div style="display:flex;gap:8px;">
-            <input id="no-input" placeholder="اكتب اسم التفرع ثم اضغط إضافة" style="margin:0;">
-
+  window.saveSecTitle = async (id) => { const val = document.getElementById('title-' + id).value.trim(); if(val) { await updateDoc(doc(db, 'sections', id), { title: val }); await renderMenu(); showAdm(); } };
+  window.toggleSecStatus = async (id, state) => { await updateDoc(doc(db, 'sections', id), { disabled: state }); await renderMenu(); showAdm(); };
+  window.addOpt = async (id) => { const inp = document.getElementById('new-opt-' + id); const val = inp.value.trim(); if(!val) return; const s = secs.find(x => x.id === id); await updateDoc(doc(db, 'sections', id), { options: [...(s.options || []), val] }); await renderMenu(); showAdm(); };
+  window.editOpt = async (id, idx) => { const s = secs.find(x => x.id === id); const upd = prompt('تعديل التفرع:', s.options[idx]); if(!upd || !upd.trim()) return; const opts = [...s.options]; opts[idx] = upd.trim(); await updateDoc(doc(db, 'sections', id), { options: opts }); await renderMenu(); showAdm(); };
+  window.delOpt = async (id, idx) => { const s = secs.find(x => x.id === id); await updateDoc(doc(db, 'sections', id), { options: s.options.filter((_, i) => i !== idx) }); await renderMenu(); showAdm(); };
+  window.saveCfg = async (part) => { applyStyle(part); await setDoc(doc(db, 'settings', 'theme'), cfg); };
+  window.delSec = async (id) => { if(!confirm('حذف القسم نهائياً؟')) return; await deleteDoc(doc(db, 'sections', id)); await renderMenu(); showAdm(); };
+  window.mvSec = async (idx, dir) => { const target = idx + dir; if(target < 0 || target >= secs.length) return; const temp = secs[idx]; secs[idx] = secs[target]; secs[target] = temp; for(let i = 0; i < secs.length; i++) { secs[i].order = i + 1; await updateDoc(doc(db, 'sections', secs[i].id), { order: i + 1 }); } await renderMenu(); showAdm(); };
+  window.ap = async (id) => { await updateDoc(doc(db, 'users', id), { status: 'active' }); showAdm(); };
+  window.tg = async (uid, sid, ok) => { const r = doc(db, 'users', uid); const s = await getDoc(r); let a = s.data().allowedSections || []; if(ok) a.push(sid); else a = a.filter(x => x !== sid); await updateDoc(r, { allowedSections: a }); };
+</script>
 </body>
 </html>
