@@ -227,7 +227,7 @@
         <input id="ti" placeholder="العنوان الرئيسي">
         <textarea id="de" rows="3" placeholder="اكتب التفاصيل هنا..."></textarea>
         <button id="sv">حفظ وإرسال</button></div>
-        <div class="card" id="ls"></div>`;
+        <div id="ls"></div>`;
 
       document.getElementById('sv').onclick = async () => {
         if(!document.getElementById('ti').value.trim()) return alert('يرجى كتابة العنوان');
@@ -236,12 +236,12 @@
         const toName = sel.options[sel.selectedIndex].text.replace(/^[^\s]+\s/, '');
         await addDoc(collection(db, 'records'), {
           sec: s.id, type: document.getElementById('t').value, title: document.getElementById('ti').value,
-          details: document.getElementById('de').value, by: me.fullName, to: toId, toName: toId === 'all' ? 'الجميع' : toName, time: Date.now()
+          details: document.getElementById('de').value, by: me.fullName, to: toId, toName: toId === 'all' ? 'الجميع' : toName, time: Date.now(), replies: []
         });
         showSec(s);
       };
     } else {
-      v.innerHTML = `<div class="card"><h3>${icons[s.id] || icons.def} ${s.title}</h3><p style="color:#64748b;margin:0;font-size:14px;">قائمة التعميمات والبيانات الواردة إليك (للاطلاع فقط)</p></div><div class="card" id="ls"></div>`;
+      v.innerHTML = `<div class="card"><h3>${icons[s.id] || icons.def} ${s.title}</h3><p style="color:#64748b;margin:0;font-size:14px;">الرسائل والتعميمات الواردة إليك (يمكنك كتابة ردك أسفل كل رسالة)</p></div><div id="ls"></div>`;
     }
 
     getDocs(collection(db, 'records')).then(r => {
@@ -252,16 +252,47 @@
       });
       rows.sort((a, b) => (b.time || 0) - (a.time || 0));
 
-      let h = `<table><tr><th>التفرع</th><th>البيان والتفاصيل</th>${me.role === 'admin' ? '<th>المستلم</th><th>حذف</th>' : '<th>المرسل</th>'}</tr>`;
-      rows.forEach(d => {
-        h += `<tr><td><span style="background:#e2e8f0;padding:3px 10px;border-radius:12px;font-size:12px;">${d.type}</span></td>
-          <td><b>${d.title}</b><br><small style="color:#64748b;">${d.details}</small></td>
-          ${me.role === 'admin' ? `<td><span style="background:${(!d.to||d.to==='all')?'#dbeafe':'#fef3c7'};color:${(!d.to||d.to==='all')?'#1e40af':'#92400e'};padding:3px 10px;border-radius:12px;font-size:12px;">${d.toName || 'الجميع'}</span></td><td><button class="btn-sm btn-del" onclick="window.delRec('${d.id}', '${s.id}')">حذف</button></td>` : `<td>${d.by}</td>`}</tr>`;
-      });
-      document.getElementById('ls').innerHTML = rows.length ? (h + '</table>') : '<p style="text-align:center;color:#94a3b8;padding:15px;">لا توجد بيانات معروضة حالياً.</p>';
+      let h = rows.map(d => {
+        const reps = (d.replies || []).map(rep => `
+          <div style="background:#f8fafc;border-right:3px solid var(--primary);padding:8px 12px;border-radius:8px;margin-top:6px;font-size:13px;">
+            <b style="color:var(--primary);">${rep.by}:</b> <span>${rep.text}</span>
+          </div>`).join('');
+
+        return `<div class="card" style="padding:18px;margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <div>
+              <span style="background:#e2e8f0;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:bold;">${d.type}</span>
+              ${me.role === 'admin' ? `<span style="background:${(!d.to||d.to==='all')?'#dbeafe':'#fef3c7'};color:${(!d.to||d.to==='all')?'#1e40af':'#92400e'};padding:3px 10px;border-radius:12px;font-size:12px;margin-right:6px;">إلى: ${d.toName || 'الجميع'}</span>` : `<span style="color:#64748b;font-size:12px;margin-right:6px;">من: ${d.by}</span>`}
+            </div>
+            ${me.role === 'admin' ? `<button class="btn-sm btn-del" onclick="window.delRec('${d.id}', '${s.id}')">حذف</button>` : ''}
+          </div>
+          <h4 style="margin:6px 0;font-size:16px;color:#0f172a;">${d.title}</h4>
+          <p style="margin:0 0 12px 0;color:#475569;font-size:14px;white-space:pre-line;">${d.details || ''}</p>
+          ${reps ? `<div style="margin-bottom:12px;padding-top:8px;border-top:1px dashed #e2e8f0;"><small style="color:#64748b;font-weight:bold;">الردود (${d.replies.length}):</small>${reps}</div>` : ''}
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <input id="rep-${d.id}" placeholder="اكتب ردك هنا..." style="margin:0;padding:8px 12px;font-size:13px;">
+            <button class="btn-sm" style="margin:0;white-space:nowrap;" onclick="window.sendReply('${d.id}', '${s.id}')">إرسال الرد</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('ls').innerHTML = rows.length ? h : '<div class="card"><p style="text-align:center;color:#94a3b8;margin:0;">لا توجد بيانات معروضة حالياً.</p></div>';
     });
   }
 
+  window.sendReply = async (recId, secId) => {
+    const inp = document.getElementById('rep-' + recId);
+    const txt = inp ? inp.value.trim() : '';
+    if (!txt) return;
+    const ref = doc(db, 'records', recId);
+    const snap = await getDoc(ref);
+    if (!snap.exists()) return;
+    const oldReplies = snap.data().replies || [];
+    oldReplies.push({ by: me.fullName, uid: me.uid, text: txt, time: Date.now() });
+    await updateDoc(ref, { replies: oldReplies });
+    const s = secs.find(x => x.id === secId);
+    if (s) showSec(s);
+  };
   window.delRec = async (recId, secId) => { if(!confirm('حذف هذا السجل؟')) return; await deleteDoc(doc(db, 'records', recId)); const s = secs.find(x => x.id === secId); if(s) showSec(s); };
   let draftOpts = [];
   window.renderDraftOpts = () => { const box = document.getElementById('draft-tags'); if(box) box.innerHTML = draftOpts.map((o, i) => `<span style="display:inline-flex;align-items:center;gap:6px;background:var(--primary);color:#fff;padding:5px 12px;border-radius:20px;font-size:13px;margin:4px;">${o} <b style="cursor:pointer;" onclick="window.removeDraftOpt(${i})">×</b></span>`).join('') || '<small style="color:#94a3b8;">لم تُضف تفرعات بعد...</small>'; };
