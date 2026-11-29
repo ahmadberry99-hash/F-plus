@@ -218,7 +218,7 @@
   async function startSystem() {
     document.getElementById('auth').style.display = 'none';
     document.getElementById('app').style.display = 'flex';
-    document.getElementById('u-name').innerText = me.fullName;
+    document.getElementById('u-name').innerText = me.fullName || 'ENG.MOHAMEED';
     document.getElementById('u-role').innerText = me.role === 'admin' ? 'مدير النظام العام' : 'موظف / مسوق عقاري';
     try {
       const ui = await getDoc(doc(db, 'settings', 'ui'));
@@ -227,11 +227,11 @@
         if(ui.data().logo) { const img = document.getElementById('dev-logo'); img.src = ui.data().logo; img.style.display = 'block'; }
       }
     } catch(e) {}
-    loadNotifs();
+    loadNotifs().catch(()=>{});
     window.nav('map');
   }
 
-  async function addNotif(txt) { await addDoc(collection(db, 'notifs'), { txt, readBy: [], time: Date.now() }); loadNotifs(); }
+  async function addNotif(txt) { try { await addDoc(collection(db, 'notifs'), { txt, readBy: [], time: Date.now() }); loadNotifs(); } catch(e){} }
   window.toggleNotifs = () => { const d = document.getElementById('n-drop'); d.style.display = d.style.display==='block'?'none':'block'; };
   async function loadNotifs() {
     const snap = await getDocs(collection(db, 'notifs'));
@@ -250,8 +250,11 @@
 
   window.nav = async (id) => {
     curTab = id;
-    const tSnap = await getDocs(collection(db, 'tasks'));
-    const pendingTasks = tSnap.docs.filter(x => !x.data().done).length;
+    let pendingTasks = 0;
+    try {
+      const tSnap = await getDocs(collection(db, 'tasks'));
+      pendingTasks = tSnap.docs.filter(x => !x.data().done).length;
+    } catch(e) {}
     const list = document.getElementById('nav-list'); list.innerHTML = '';
     navItems.forEach(item => {
       if(item.admin && me.role !== 'admin') return;
@@ -262,8 +265,9 @@
       div.onclick = () => window.nav(item.id);
       list.appendChild(div);
     });
-    renderView(id);
+    try { await renderView(id); } catch(e) { document.getElementById('view').innerHTML = `<div class="card"><h3>تنبيه</h3><p>${e.message}</p></div>`; }
   };
+
   async function renderView(id) {
     const v = document.getElementById('view');
 
