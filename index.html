@@ -212,27 +212,93 @@
     else document.getElementById('view').innerHTML = '<div class="card"><h3>مرحباً بك في F-plus</h3><p>لا توجد أقسام مفعلة حالياً.</p></div>';
   }
 
-  function showSec(s) {
+  async function showSec(s) {
     const v = document.getElementById('view');
     const opts = (s.options && s.options.length) ? s.options : ['عام'];
-    v.innerHTML = `<div class="card"><h3>${icons[s.id] || icons.def} ${s.title}</h3>
-      <label style="font-size:13px;color:#64748b;">التفرع / التصنيف:</label>
-      <select id="t">${opts.map(o=>`<option>${o}</option>`).join('')}</select>
-      <input id="ti" placeholder="العنوان الرئيسي">
-      <textarea id="de" rows="3" placeholder="اكتب التفاصيل هنا..."></textarea>
-      <button id="sv">حفظ وإرسال</button></div>
-      <div class="card" id="ls"></div>`;
-    document.getElementById('sv').onclick = async () => {
-      if(!document.getElementById('ti').value.trim()) return alert('يرجى كتابة العنوان');
-      await addDoc(collection(db, 'records'), { sec: s.id, type: document.getElementById('t').value, title: document.getElementById('ti').value, details: document.getElementById('de').value, by: me.fullName });
-      showSec(s);
-    };
+
+    if (me.role === 'admin') {
+      const uSnap = await getDocs(collection(db, 'users'));
+      let usersOpts = '<option value="all">📢 جميع الأعضاء</option>';
+      uSnap.forEach(x => {
+        const d = x.data();
+        if (d.role !== 'admin' && d.status === 'active') {
+          usersOpts += `<option value="${x.id}">👤 ${d.fullName}</option>`;
+        }
+      });
+
+      v.innerHTML = `<div class="card"><h3>${icons[s.id] || icons.def} ${s.title} (إرسال جديد)</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label style="font-size:13px;color:#64748b;">التفرع / التصنيف:</label>
+            <select id="t">${opts.map(o=>`<option>${o}</option>`).join('')}</select>
+          </div>
+          <div>
+            <label style="font-size:13px;color:#64748b;">توجيه الإرسال إلى:</label>
+            <select id="to-user">${usersOpts}</select>
+          </div>
+        </div>
+        <input id="ti" placeholder="العنوان الرئيسي">
+        <textarea id="de" rows="3" placeholder="اكتب التفاصيل هنا..."></textarea>
+        <button id="sv">حفظ وإرسال</button></div>
+        <div class="card" id="ls"></div>`;
+
+      document.getElementById('sv').onclick = async () => {
+        if(!document.getElementById('ti').value.trim()) return alert('يرجى كتابة العنوان');
+        const sel = document.getElementById('to-user');
+        const toId = sel.value;
+        const toName = sel.options[sel.selectedIndex].text.replace(/^[^\s]+\s/, '');
+        await addDoc(collection(db, 'records'), {
+          sec: s.id,
+          type: document.getElementById('t').value,
+          title: document.getElementById('ti').value,
+          details: document.getElementById('de').value,
+          by: me.fullName,
+          to: toId,
+          toName: toId === 'all' ? 'الجميع' : toName,
+          time: Date.now()
+        });
+        showSec(s);
+      };
+    } else {
+      v.innerHTML = `<div class="card"><h3>${icons[s.id] || icons.def} ${s.title}</h3><p style="color:#64748b;margin:0;font-size:14px;">قائمة التعميمات والبيانات الواردة إليك (للاطلاع فقط)</p></div><div class="card" id="ls"></div>`;
+    }
+
     getDocs(collection(db, 'records')).then(r => {
-      let h = '<table><tr><th>التفرع</th><th>البيان</th><th>بواسطة</th></tr>';
-      r.forEach(x => { const d = x.data(); if(d.sec===s.id && (me.role==='admin' || d.by===me.fullName)) h += `<tr><td><span style="background:#e2e8f0;padding:3px 10px;border-radius:12px;font-size:12px;">${d.type}</span></td><td><b>${d.title}</b><br><small style="color:#64748b;">${d.details}</small></td><td>${d.by}</td></tr>`; });
-      document.getElementById('ls').innerHTML = h + '</table>';
+      let rows = [];
+      r.forEach(x => {
+        const d = x.data();
+        if (d.sec === s.id) {
+          const isForAll = !d.to || d.to === 'all';
+          const isForMe = d.to === me.uid;
+          if (me.role === 'admin' || isForAll || isForMe) {
+            rows.push({ id: x.id, ...d });
+          }
+        }
+      });
+      rows.sort((a, b) => (b.time || 0) - (a.time || 0));
+
+      let h = `<table><tr><th>التفرع</th><th>البيان والتفاصيل</th>${me.role === 'admin' ? '<th>المستلم</th><th>حذف</th>' : '<th>المرسل</th>'}</tr>`;
+      rows.forEach(d => {
+        h += `<tr>
+          <td><span style="background:#e2e8f0;padding:3px 10px;border-radius:12px;font-size:12px;">${d.type}</span></td>
+          <td><b>${d.title}</b><br><small style="color:#64748b;">${d.details}</small></td>
+          ${me.role === 'admin'
+            ? `<td><span style="background:${(!d.to||d.to==='all')?'#dbeafe':'#fef3c7'};color:${(!d.to||d.to==='all')?'#1e40af':'#92400e'};padding:3px 10px;border-radius:12px;font-size:12px;">${d.toName || 'الجميع'}</span></td>
+               <td><button class="btn-sm btn-del" onclick="window.delRec('${d.id}', '${s.id}')">حذف</button></td>`
+            : `<td>${d.by}</td>`
+          }
+        </tr>`;
+      });
+      document.getElementById('ls').innerHTML = rows.length ? (h + '</table>') : '<p style="text-align:center;color:#94a3b8;padding:15px;">لا توجد بيانات معروضة في هذا القسم حالياً.</p>';
     });
   }
+
+  window.delRec = async (recId, secId) => {
+    if(!confirm('هل تريد حذف هذا السجل؟')) return;
+    await deleteDoc(doc(db, 'records', recId));
+    const s = secs.find(x => x.id === secId);
+    if(s) showSec(s);
+  };
 
   let draftOpts = [];
   window.renderDraftOpts = () => {
@@ -308,39 +374,6 @@
           <input id="ns" placeholder="اسم القسم الجديد (مثلاً: المشاريع)" style="margin:0;">
           <div style="display:flex;gap:8px;">
             <input id="no-input" placeholder="اكتب اسم التفرع ثم اضغط إضافة" style="margin:0;">
-            <button type="button" class="btn-sm sec" style="margin:0;white-space:nowrap;" onclick="window.addDraftOpt()">+ إضافة تفرع</button>
-          </div>
-          <div id="draft-tags" style="padding:8px;background:#f8fafc;border-radius:10px;border:1px dashed #cbd5e1;"></div>
-          <button id="as" style="margin-top:4px;">حفظ واعتماد القسم</button>
-        </div>
-      </div>
 
-      <div class="card"><h3>📂 إدارة الأقسام والتفرعات الداخلية</h3>${secCards}</div>
-      <div class="card"><h3>${icons.cli} إدارة الأعضاء والصلاحيات</h3>${uh}</table></div>`;
-
-      window.renderDraftOpts();
-
-      document.getElementById('as').onclick = async () => {
-        const title = document.getElementById('ns').value.trim();
-        if(!title) return alert('يرجى إدخال اسم القسم');
-        const id = 's_' + Date.now();
-        await setDoc(doc(db, 'sections', id), { id, title, options: draftOpts.length ? [...draftOpts] : ['عام'], order: secs.length + 1, disabled: false });
-        draftOpts = [];
-        await renderMenu(); showAdm();
-      };
-    });
-  }
-
-  window.saveSecTitle = async (id) => { const val = document.getElementById('title-' + id).value.trim(); if(val) { await updateDoc(doc(db, 'sections', id), { title: val }); await renderMenu(); showAdm(); } };
-  window.toggleSecStatus = async (id, state) => { await updateDoc(doc(db, 'sections', id), { disabled: state }); await renderMenu(); showAdm(); };
-  window.addOpt = async (id) => { const inp = document.getElementById('new-opt-' + id); const val = inp.value.trim(); if(!val) return; const s = secs.find(x => x.id === id); await updateDoc(doc(db, 'sections', id), { options: [...(s.options || []), val] }); await renderMenu(); showAdm(); };
-  window.editOpt = async (id, idx) => { const s = secs.find(x => x.id === id); const upd = prompt('تعديل اسم التفرع:', s.options[idx]); if(!upd || !upd.trim()) return; const opts = [...s.options]; opts[idx] = upd.trim(); await updateDoc(doc(db, 'sections', id), { options: opts }); await renderMenu(); showAdm(); };
-  window.delOpt = async (id, idx) => { const s = secs.find(x => x.id === id); await updateDoc(doc(db, 'sections', id), { options: s.options.filter((_, i) => i !== idx) }); await renderMenu(); showAdm(); };
-  window.saveCfg = async (part) => { applyStyle(part); await setDoc(doc(db, 'settings', 'theme'), cfg); };
-  window.delSec = async (id) => { if(!confirm('سيتم حذف القسم نهائياً، هل أنت متأكد؟')) return; await deleteDoc(doc(db, 'sections', id)); await renderMenu(); showAdm(); };
-  window.mvSec = async (idx, dir) => { const target = idx + dir; if(target < 0 || target >= secs.length) return; const temp = secs[idx]; secs[idx] = secs[target]; secs[target] = temp; for(let i = 0; i < secs.length; i++) { secs[i].order = i + 1; await updateDoc(doc(db, 'sections', secs[i].id), { order: i + 1 }); } await renderMenu(); showAdm(); };
-  window.ap = async (id) => { await updateDoc(doc(db, 'users', id), { status: 'active' }); showAdm(); };
-  window.tg = async (uid, sid, ok) => { const r = doc(db, 'users', uid); const s = await getDoc(r); let a = s.data().allowedSections || []; if(ok) a.push(sid); else a = a.filter(x => x !== sid); await updateDoc(r, { allowedSections: a }); };
-</script>
 </body>
 </html>
