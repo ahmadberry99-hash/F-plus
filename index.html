@@ -188,12 +188,187 @@
     await renderMenu();
   });
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F-plus</title>
+<link rel="manifest" href="manifest.json">
+<style id="g-fonts"></style>
+<style>
+  :root { --primary: #2563eb; --side: #0f172a; --bg: #f1f5f9; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Tajawal', Tahoma, sans-serif; margin: 0; background: var(--bg); background-size: cover; background-position: center; background-attachment: fixed; display: flex; height: 100vh; color: #1e293b; }
+  input, select, textarea, button { font-family: 'Tajawal', Tahoma, sans-serif; }
+  svg { width: 18px !important; height: 18px !important; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  #auth { position: fixed; inset: 0; background: linear-gradient(135deg, var(--side) 0%, #1e1b4b 100%); display: flex; align-items: center; justify-content: center; z-index: 10; padding: 15px; }
+  .box { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(16px); padding: 34px 28px; border-radius: 22px; width: 100%; max-width: 380px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.4); }
+  .box h2 { margin: 0 0 18px 0; font-size: 24px; color: #0f172a; font-weight: 700; }
+  input, select, textarea { width: 100%; padding: 12px 14px; margin: 8px 0; border: 1.5px solid #e2e8f0; border-radius: 12px; background: rgba(255, 255, 255, 0.9); font-size: 14px; transition: all 0.25s ease; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12); background: #fff; }
+  button { width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 14px; margin-top: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); transition: all 0.25s ease; }
+  button:hover { transform: translateY(-2px); filter: brightness(1.06); }
+  .sec { background: #64748b; box-shadow: none; }
+  .btn-sm { width: auto; padding: 6px 12px; margin: 2px; font-size: 12px; border-radius: 8px; box-shadow: none; }
+  .btn-del { background: #ef4444; }
+  #app { display: none; width: 100%; }
+  .side { width: 250px; background: var(--side); color: #fff; padding: 22px 16px; display: flex; flex-direction: column; box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15); z-index: 5; }
+  .brand { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 24px; font-weight: 800; padding-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); margin-bottom: 16px; }
+  .item { padding: 12px 16px; margin: 5px 0; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 15px; color: rgba(255, 255, 255, 0.85); transition: all 0.2s ease; }
+  .item:hover { background: var(--primary); color: #fff; transform: translateX(-4px); }
+  .main { flex: 1; padding: 28px; overflow-y: auto; }
+  .card { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(14px); padding: 24px; border-radius: 18px; margin-bottom: 22px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07); border: 1px solid rgba(255, 255, 255, 0.65); }
+  .card h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 16px 0; font-size: 19px; color: #0f172a; border-bottom: 1px solid rgba(0, 0, 0, 0.06); padding-bottom: 12px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 8px; }
+  th { background: rgba(241, 245, 249, 0.8); color: #475569; font-weight: 700; font-size: 13px; padding: 12px; text-align: right; border-bottom: 2px solid #e2e8f0; }
+  td { border-bottom: 1px solid #f1f5f9; padding: 13px 12px; text-align: right; font-size: 14px; }
+  .color-row { display: flex; align-items: center; gap: 14px; margin: 12px 0 20px 0; }
+  .color-dot { width: 28px !important; height: 28px !important; border-radius: 50%; padding: 0; margin: 0; border: 3px solid #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25); cursor: pointer; transition: transform 0.2s; }
+  .color-dot:hover { transform: scale(1.22); }
+  @media (max-width: 768px) {
+    #app { flex-direction: column; }
+    .side { width: 100%; flex-direction: row; overflow-x: auto; padding: 10px; }
+    .brand { display: none; }
+    .item { white-space: nowrap; margin: 0 4px; padding: 9px 14px; }
+    .main { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="auth">
+  <div class="box" id="f-in">
+    <h2>تطبيق F-plus</h2>
+    <input id="u" placeholder="اسم المستخدم">
+    <input id="p" type="password" placeholder="كلمة المرور">
+    <button type="button" onclick="window.doLogin()">دخول</button>
+    <button type="button" class="sec" onclick="document.getElementById('f-in').style.display='none';document.getElementById('f-up').style.display='block';">طلب إنشاء حساب جديد</button>
+    <p id="m1" style="color:red;"></p>
+  </div>
+  <div class="box" id="f-up" style="display:none;">
+    <h2>حساب جديد</h2>
+    <input id="rn" placeholder="الاسم الكامل">
+    <input id="ru" placeholder="اسم مستخدم إنجليزي">
+    <input id="rp" type="password" placeholder="كلمة مرور (6 خانات فأكثر)">
+    <button type="button" onclick="window.doReg()">إرسال طلب الانضمام</button>
+    <button type="button" class="sec" onclick="document.getElementById('f-up').style.display='none';document.getElementById('f-in').style.display='block';">رجوع</button>
+    <p id="m2" style="color:red;"></p>
+  </div>
+</div>
+
+<div id="wait" style="display:none; width:100%; align-items:center; justify-content:center;">
+  <div class="box"><h2>حسابك قيد المراجعة</h2><button onclick="location.reload()">تحديث</button></div>
+</div>
+
+<div id="app">
+  <div class="side">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" stroke="#38bdf8" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      <span>F-plus</span>
+    </div>
+    <div id="menu"></div>
+    <button class="sec" onclick="window.doOut()" style="margin-top:auto;">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <span>خروج</span>
+    </button>
+  </div>
+  <div class="main" id="view"></div>
+</div>
+
+<script type="module">
+  const gf = "https://fonts.googleapis" + ".com/css2?family=Tajawal:wght@400;500;700&display=swap";
+  document.getElementById('g-fonts').textContent = `@import url('${gf}');`;
+
+  const u1 = "https://www.gstatic" + ".com/firebasejs/10.8.0/firebase-app.js";
+  const u2 = "https://www.gstatic" + ".com/firebasejs/10.8.0/firebase-auth.js";
+  const u3 = "https://www.gstatic" + ".com/firebasejs/10.8.0/firebase-firestore.js";
+  const { initializeApp } = await import(u1);
+  const { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } = await import(u2);
+  const { getFirestore, doc, setDoc, getDoc, collection, getDocs, updateDoc, deleteDoc, addDoc } = await import(u3);
+
+  const app = initializeApp({
+    apiKey: "AIzaSyDtVi8oqsw7mXKQebxxuGEhUUGdqyZVqCM",
+    authDomain: "f-plus-94505.firebaseapp" + ".com",
+    projectId: "f-plus-94505",
+    storageBucket: "f-plus-94505.firebasestorage.app",
+    messagingSenderId: "601890979674",
+    appId: "1:601890979674:web:4d68660983295597817d63"
+  });
+
+  const auth = getAuth(app), db = getFirestore(app);
+  let me = null, secs = [], cfg = { primary: '#2563eb', side: '#0f172a', bg: '#f1f5f9', bgImg: '' };
+
+  const icons = {
+    home: '<svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+    alerts: '<svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
+    reports: '<svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+    acc: '<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
+    cli: '<svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    def: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>',
+    adm: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
+  };
+
+  function applyStyle(c) {
+    cfg = { ...cfg, ...c };
+    document.documentElement.style.setProperty('--primary', cfg.primary);
+    document.documentElement.style.setProperty('--side', cfg.side);
+    document.documentElement.style.setProperty('--bg', cfg.bg);
+    let img = cfg.bgImg ? cfg.bgImg.trim() : '';
+    if (img && !img.startsWith('http')) img = window.location.origin + window.location.pathname.replace(/\/[^\/]*$/, '/') + img;
+    document.body.style.backgroundImage = img ? `url('${img}')` : 'none';
+  }
+
+  window.doOut = () => signOut(auth);
+  window.doLogin = async () => {
+    document.getElementById('m1').innerText = 'جاري الدخول...';
+    try { await signInWithEmailAndPassword(auth, document.getElementById('u').value.trim().toLowerCase() + '@fplus.local', document.getElementById('p').value); }
+    catch(e) { document.getElementById('m1').innerText = 'خطأ في البيانات'; }
+  };
+
+  window.doReg = async () => {
+    const n = document.getElementById('rn').value.trim(), u = document.getElementById('ru').value.trim().toLowerCase(), p = document.getElementById('rp').value;
+    if(!n || !u || p.length < 6) { document.getElementById('m2').innerText = 'أكمل الحقول وكلمة المرور 6 خانات'; return; }
+    document.getElementById('m2').innerText = 'جاري التسجيل...';
+    try {
+      const c = await createUserWithEmailAndPassword(auth, u + '@fplus.local', p);
+      const s = await getDocs(collection(db, 'users'));
+      const adm = s.empty;
+      await setDoc(doc(db, 'users', c.user.uid), { fullName: n, username: u, role: adm ? 'admin' : 'user', status: adm ? 'active' : 'pending', allowedSections: [] });
+      if(adm) {
+        const d = [
+          {id:'home',title:'الرئيسية',options:['تعميم','ملاحظة'],order:1,disabled:false},
+          {id:'alerts',title:'التنبيهات',options:['عاجل','تذكير'],order:2,disabled:false},
+          {id:'reports',title:'التقارير',options:['يومي','أسبوعي'],order:3,disabled:false},
+          {id:'acc',title:'المحاسبة',options:['قبض','صرف'],order:4,disabled:false},
+          {id:'cli',title:'العملاء',options:['جديد','متابعة'],order:5,disabled:false}
+        ];
+        for(const x of d) await setDoc(doc(db, 'sections', x.id), x);
+      }
+      location.reload();
+    } catch(e) { document.getElementById('m2').innerText = 'خطأ: ' + e.message; }
+  };
+
+  onAuthStateChanged(auth, async (u) => {
+    const tDoc = await getDoc(doc(db, 'settings', 'theme'));
+    if(tDoc.exists()) applyStyle(tDoc.data());
+    if(!u) { document.getElementById('auth').style.display='flex'; document.getElementById('app').style.display='none'; return; }
+    const d = await getDoc(doc(db, 'users', u.uid));
+    if(!d.exists()) return;
+    me = { uid: u.uid, ...d.data() };
+    document.getElementById('auth').style.display='none';
+    if(me.status === 'pending') { document.getElementById('wait').style.display='flex'; return; }
+    document.getElementById('app').style.display='flex';
+    await renderMenu();
+  });
+
   async function renderMenu() {
     const snap = await getDocs(collection(db, 'sections'));
     secs = []; snap.forEach(x => secs.push(x.data()));
     secs.sort((a, b) => (a.order || 99) - (b.order || 99));
     const m = document.getElementById('menu'); m.innerHTML = '';
     secs.forEach(s => {
+      if (s.disabled) return;
       if(me.role === 'admin' || me.allowedSections.includes(s.id)) {
         const b = document.createElement('div'); b.className='item';
         b.innerHTML = (icons[s.id] || icons.def) + `<span>${s.title}</span>`;
@@ -210,17 +385,34 @@
 
   function showSec(s) {
     const v = document.getElementById('view');
-    v.innerHTML = `<div class="card"><h3>${icons[s.id] || icons.def} ${s.title}</h3><select id="t">${s.options.map(o=>`<option>${o}</option>`).join('')}</select><input id="ti" placeholder="العنوان"><textarea id="de" placeholder="التفاصيل"></textarea><button id="sv">حفظ وإرسال</button></div><div class="card" id="ls"></div>`;
+    const opts = (s.options && s.options.length) ? s.options : ['عام'];
+    v.innerHTML = `<div class="card"><h3>${icons[s.id] || icons.def} ${s.title}</h3>
+      <label style="font-size:13px;color:#64748b;">التفرع / التصنيف:</label>
+      <select id="t">${opts.map(o=>`<option>${o}</option>`).join('')}</select>
+      <input id="ti" placeholder="العنوان الرئيسي">
+      <textarea id="de" rows="3" placeholder="اكتب التفاصيل هنا..."></textarea>
+      <button id="sv">حفظ وإرسال</button></div>
+      <div class="card" id="ls"></div>`;
     document.getElementById('sv').onclick = async () => {
+      if(!document.getElementById('ti').value.trim()) return alert('يرجى كتابة العنوان');
       await addDoc(collection(db, 'records'), { sec: s.id, type: document.getElementById('t').value, title: document.getElementById('ti').value, details: document.getElementById('de').value, by: me.fullName });
       showSec(s);
     };
     getDocs(collection(db, 'records')).then(r => {
-      let h = '<table><tr><th>النوع</th><th>البيان</th><th>بواسطة</th></tr>';
-      r.forEach(x => { const d = x.data(); if(d.sec===s.id && (me.role==='admin' || d.by===me.fullName)) h += `<tr><td>${d.type}</td><td><b>${d.title}</b><br><small>${d.details}</small></td><td>${d.by}</td></tr>`; });
+      let h = '<table><tr><th>التفرع</th><th>البيان</th><th>بواسطة</th></tr>';
+      r.forEach(x => { const d = x.data(); if(d.sec===s.id && (me.role==='admin' || d.by===me.fullName)) h += `<tr><td><span style="background:#e2e8f0;padding:3px 10px;border-radius:12px;font-size:12px;">${d.type}</span></td><td><b>${d.title}</b><br><small style="color:#64748b;">${d.details}</small></td><td>${d.by}</td></tr>`; });
       document.getElementById('ls').innerHTML = h + '</table>';
     });
   }
+
+  let draftOpts = [];
+  function renderDraftOpts() {
+    const box = document.getElementById('draft-tags');
+    if(!box) return;
+    box.innerHTML = draftOpts.map((o, i) => `<span style="display:inline-flex;align-items:center;gap:6px;background:var(--primary);color:#fff;padding:5px 12px;border-radius:20px;font-size:13px;margin:4px;">${o} <b style="cursor:pointer;" onclick="draftOpts.splice(${i},1);renderDraftOpts();">×</b></span>`).join('') || '<small style="color:#94a3b8;">لم تُضف تفرعات بعد...</small>';
+  }
+  window.renderDraftOpts = renderDraftOpts;
+  window.draftOpts = draftOpts;
 
   function showAdm() {
     const v = document.getElementById('view');
@@ -228,13 +420,41 @@
       let uh = '<table><tr><th>الاسم</th><th>الحالة</th><th>الصلاحيات</th><th>تفعيل</th></tr>';
       u.forEach(x => {
         const d = x.data(); if(d.role==='admin') return;
-        const ch = secs.map(s => `<label><input type="checkbox" style="width:auto" ${d.allowedSections?.includes(s.id)?'checked':''} onchange="window.tg('${x.id}','${s.id}',this.checked)">${s.title}</label> `).join('');
-        uh += `<tr><td>${d.fullName}</td><td>${d.status}</td><td>${ch}</td><td>${d.status==='pending'?`<button class="btn-sm" onclick="window.ap('${x.id}')">تفعيل</button>`:''}</td></tr>`;
+        const ch = secs.map(s => `<label style="margin-left:8px;"><input type="checkbox" style="width:auto" ${d.allowedSections?.includes(s.id)?'checked':''} onchange="window.tg('${x.id}','${s.id}',this.checked)">${s.title}</label>`).join('');
+        uh += `<tr><td>${d.fullName}</td><td>${d.status==='active'?'<span style="color:#10b981;font-weight:bold;">مفعل</span>':'<span style="color:#f59e0b;">معلق</span>'}</td><td>${ch}</td><td>${d.status==='pending'?`<button class="btn-sm" onclick="window.ap('${x.id}')">تفعيل</button>`:''}</td></tr>`;
       });
-      let sh = '<table><tr><th>الترتيب</th><th>اسم القسم</th><th>الخيارات</th><th>تحكم</th></tr>';
-      secs.forEach((s, idx) => {
-        sh += `<tr><td><button class="btn-sm sec" onclick="window.mvSec(${idx},-1)">▲</button><button class="btn-sm sec" onclick="window.mvSec(${idx},1)">▼</button></td><td><b>${s.title}</b></td><td>${s.options.join('، ')}</td><td><button class="btn-sm" onclick="window.editSec('${s.id}')">تعديل</button><button class="btn-sm btn-del" onclick="window.delSec('${s.id}')">حذف</button></td></tr>`;
-      });
+
+      let secCards = secs.map((s, idx) => {
+        const tagsHtml = (s.options || []).map((opt, oIdx) => `
+          <span style="display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 12px;border-radius:20px;font-size:13px;margin:4px;">
+            <span style="cursor:pointer;" title="اضغط لتعديل التفرع" onclick="window.editOpt('${s.id}', ${oIdx})">${opt} ✎</span>
+            <b style="color:#ef4444;cursor:pointer;margin-right:4px;" title="حذف التفرع" onclick="window.delOpt('${s.id}', ${oIdx})">×</b>
+          </span>`).join('');
+
+        return `<div style="border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-bottom:14px;background:${s.disabled?'#f8fafc':'#fff'};opacity:${s.disabled?'0.75':'1'};">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid #f1f5f9;padding-bottom:10px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button class="btn-sm sec" onclick="window.mvSec(${idx},-1)">▲</button>
+              <button class="btn-sm sec" onclick="window.mvSec(${idx},1)">▼</button>
+              <input id="title-${s.id}" value="${s.title}" style="width:180px;margin:0;padding:6px 10px;font-weight:bold;">
+              <button class="btn-sm" onclick="window.saveSecTitle('${s.id}')">حفظ الاسم</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button class="btn-sm" style="background:${s.disabled?'#10b981':'#f59e0b'};" onclick="window.toggleSecStatus('${s.id}', ${!s.disabled})">${s.disabled?'تفعيل القسم':'تعطيل القسم'}</button>
+              <button class="btn-sm btn-del" onclick="window.delSec('${s.id}')">حذف نهائي</button>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <div style="font-size:13px;color:#64748b;margin-bottom:6px;"><b>التفرعات الداخلية للقسم:</b></div>
+            <div style="margin-bottom:10px;">${tagsHtml || '<small style="color:#94a3b8;">لا توجد تفرعات</small>'}</div>
+            <div style="display:flex;gap:8px;max-width:400px;">
+              <input id="new-opt-${s.id}" placeholder="أضف تفرع جديد هنا..." style="margin:0;padding:7px 12px;">
+              <button class="btn-sm" style="margin:0;white-space:nowrap;" onclick="window.addOpt('${s.id}')">+ إضافة</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
       v.innerHTML = `<div class="card"><h3>${icons.adm} الثيم والخلفية</h3>
         <div class="color-row">
           <span><b>لون التطبيق:</b></span>
@@ -243,41 +463,84 @@
           <button class="color-dot" title="بنفسجي عصري" style="background:#7c3aed" onclick="window.saveCfg({primary:'#7c3aed',side:'#2e1065',bg:'#f5f3ff'})"></button>
           <button class="color-dot" title="داكن كلاسيكي" style="background:#334155" onclick="window.saveCfg({primary:'#334155',side:'#090d16',bg:'#e2e8f0'})"></button>
         </div>
-        <p style="margin-bottom:4px;"><b>خلفية التطبيق (اكتب اسم الصورة مثل bg.jpeg أو رابطها):</b></p>
-        <input id="bg-url" value="${cfg.bgImg||''}" placeholder="bg.jpeg">
-        <button class="btn-sm" onclick="window.saveCfg({bgImg:document.getElementById('bg-url').value.trim()})">تطبيق الخلفية</button>
-        <button class="btn-sm btn-del" onclick="document.getElementById('bg-url').value='';window.saveCfg({bgImg:''})">إزالة الخلفية</button>
+        <p style="margin-bottom:4px;"><b>خلفية التطبيق:</b></p>
+        <div style="display:flex;gap:8px;max-width:500px;">
+          <input id="bg-url" value="${cfg.bgImg||''}" placeholder="bg.jpeg" style="margin:0;">
+          <button class="btn-sm" style="margin:0;white-space:nowrap;" onclick="window.saveCfg({bgImg:document.getElementById('bg-url').value.trim()})">تطبيق</button>
+          <button class="btn-sm btn-del" style="margin:0;white-space:nowrap;" onclick="document.getElementById('bg-url').value='';window.saveCfg({bgImg:''})">إزالة</button>
+        </div>
       </div>
-      <div class="card"><h3>${icons.def} ترتيب وتعديل وحذف الأقسام</h3>${sh}</table><hr><h4>إضافة قسم جديد:</h4><input id="ns" placeholder="اسم القسم"><input id="no" placeholder="الخيارات مفصولة بفاصلة"><button id="as">إضافة القسم</button></div>
+
+      <div class="card"><h3>${icons.def} إنشاء قسم جديد بتفرعاته</h3>
+        <div style="display:grid;gap:10px;max-width:550px;">
+          <input id="ns" placeholder="اسم القسم الجديد (مثلاً: المشاريع)" style="margin:0;">
+          <div style="display:flex;gap:8px;">
+            <input id="no-input" placeholder="اكتب اسم التفرع ثم اضغط إضافة (مثلاً: قيد التنفيذ)" style="margin:0;">
+            <button type="button" class="btn-sm sec" style="margin:0;white-space:nowrap;" onclick="const inp=document.getElementById('no-input');if(inp.value.trim()){draftOpts.push(inp.value.trim());inp.value='';renderDraftOpts();}">+ إضافة تفرع</button>
+          </div>
+          <div id="draft-tags" style="padding:8px;background:#f8fafc;border-radius:10px;border:1px dashed #cbd5e1;"></div>
+          <button id="as" style="margin-top:4px;">حفظ واعتماد القسم</button>
+        </div>
+      </div>
+
+      <div class="card"><h3>📂 إدارة الأقسام والتفرعات الداخلية</h3>${secCards}</div>
       <div class="card"><h3>${icons.cli} إدارة الأعضاء والصلاحيات</h3>${uh}</table></div>`;
 
+      renderDraftOpts();
+
       document.getElementById('as').onclick = async () => {
-        const title = document.getElementById('ns').value.trim(), opts = document.getElementById('no').value.trim();
-        if(!title || !opts) return alert('أكمل اسم القسم والخيارات');
+        const title = document.getElementById('ns').value.trim();
+        if(!title) return alert('يرجى إدخال اسم القسم');
         const id = 's_' + Date.now();
-        await setDoc(doc(db, 'sections', id), { id, title, options: opts.split(',').map(x => x.trim()), order: secs.length + 1 });
+        await setDoc(doc(db, 'sections', id), { id, title, options: draftOpts.length ? [...draftOpts] : ['عام'], order: secs.length + 1, disabled: false });
+        draftOpts = [];
         await renderMenu(); showAdm();
       };
     });
   }
 
-  window.editSec = async (id) => {
+  window.saveSecTitle = async (id) => {
+    const val = document.getElementById('title-' + id).value.trim();
+    if(!val) return;
+    await updateDoc(doc(db, 'sections', id), { title: val });
+    await renderMenu(); showAdm();
+  };
+
+  window.toggleSecStatus = async (id, state) => {
+    await updateDoc(doc(db, 'sections', id), { disabled: state });
+    await renderMenu(); showAdm();
+  };
+
+  window.addOpt = async (id) => {
+    const inp = document.getElementById('new-opt-' + id);
+    const val = inp.value.trim();
+    if(!val) return;
     const s = secs.find(x => x.id === id);
-    if(!s) return;
-    const newTitle = prompt('تعديل اسم القسم:', s.title);
-    if(newTitle === null || !newTitle.trim()) return;
-    const newOpts = prompt('تعديل الخيارات (مفصولة بفاصلة):', s.options.join(', '));
-    if(newOpts === null || !newOpts.trim()) return;
-    await updateDoc(doc(db, 'sections', id), {
-      title: newTitle.trim(),
-      options: newOpts.split(',').map(x => x.trim()).filter(Boolean)
-    });
-    await renderMenu();
-    showAdm();
+    const opts = [...(s.options || []), val];
+    await updateDoc(doc(db, 'sections', id), { options: opts });
+    await renderMenu(); showAdm();
+  };
+
+  window.editOpt = async (id, idx) => {
+    const s = secs.find(x => x.id === id);
+    const cur = s.options[idx];
+    const upd = prompt('تعديل اسم التفرع:', cur);
+    if(!upd || !upd.trim()) return;
+    const opts = [...s.options];
+    opts[idx] = upd.trim();
+    await updateDoc(doc(db, 'sections', id), { options: opts });
+    await renderMenu(); showAdm();
+  };
+
+  window.delOpt = async (id, idx) => {
+    const s = secs.find(x => x.id === id);
+    const opts = s.options.filter((_, i) => i !== idx);
+    await updateDoc(doc(db, 'sections', id), { options: opts });
+    await renderMenu(); showAdm();
   };
 
   window.saveCfg = async (part) => { applyStyle(part); await setDoc(doc(db, 'settings', 'theme'), cfg); };
-  window.delSec = async (id) => { if(!confirm('هل أنت متأكد من حذف هذا القسم؟')) return; await deleteDoc(doc(db, 'sections', id)); await renderMenu(); showAdm(); };
+  window.delSec = async (id) => { if(!confirm('سيتم حذف القسم نهائياً، هل أنت متأكد؟')) return; await deleteDoc(doc(db, 'sections', id)); await renderMenu(); showAdm(); };
   window.mvSec = async (idx, dir) => {
     const target = idx + dir; if(target < 0 || target >= secs.length) return;
     const temp = secs[idx]; secs[idx] = secs[target]; secs[target] = temp;
@@ -293,4 +556,3 @@
 </script>
 </body>
 </html>
-
