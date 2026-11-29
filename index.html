@@ -110,6 +110,36 @@
         <span id="u-role" class="role-badge">مدير النظام العام</span>
       </div>
     </div>
+    <div id="nav-list"></div>
+    <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border);text-align:center;">
+      <button class="btn-sec" onclick="window.doOut()" style="margin-bottom:8px;">تسجيل الخروج</button>
+      <div style="font-size:10px;color:var(--muted);">جميع الحقوق محفوظة © 2026 مريديا هوم</div>
+    </div>
+  </div>
+
+  <div class="main-wrap">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img id="dev-logo" src="" style="height:30px;border-radius:6px;display:none;">
+        <span style="font-size:12px;color:var(--muted);">شريك تطوير معتمد</span>
+      </div>
+      <div class="themes-bar">
+        <button class="t-pill" onclick="window.setTheme('')">⚫ أسود داكن</button>
+        <button class="t-pill" onclick="window.setTheme('theme-light')">⚪ أبيض فاتح</button>
+        <button class="t-pill" onclick="window.setTheme('theme-desert')">🟤 بني صحراوي</button>
+        <button class="t-pill" onclick="window.setTheme('theme-purple')">🟣 بنفسجي ملكي</button>
+        <button class="t-pill" onclick="window.setTheme('theme-pink')">🩷 وردي أنيق</button>
+        <button class="bell-btn" onclick="window.toggleNotifs()">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="badge" id="n-cnt">0</span>
+        </button>
+      </div>
+      <div class="notif-drop" id="n-drop"></div>
+    </div>
+    <div class="main" id="view"></div>
+  </div>
+</div>
+<div class="modal" id="modal-box"><div class="card" style="width:100%;max-width:480px;max-height:90vh;overflow-y:auto;" id="modal-body"></div></div>
 <script type="module">
   const gf = "https://fonts.googleapis" + ".com/css2?family=Tajawal:wght@400;500;700;800&display=swap";
   document.getElementById('g-fonts').textContent = `@import url('${gf}');`;
@@ -168,6 +198,7 @@
     me = { uid: 'demo_admin', fullName: 'ENG.MOHAMEED', username: 'admin', role: 'admin', status: 'active', isDemo: true, allowed: navItems.map(x=>x.id) };
     startSystem();
   };
+
   window.doLogin = async () => {
     document.getElementById('auth-msg').innerText = 'جاري الدخول...';
     try { await signInWithEmailAndPassword(auth, document.getElementById('u').value.trim().toLowerCase() + '@fplus.local', document.getElementById('p').value); }
@@ -213,15 +244,15 @@
     document.getElementById('app').style.display = 'flex';
     document.getElementById('u-name').innerText = me.fullName || 'ENG.MOHAMEED';
     document.getElementById('u-role').innerText = me.role === 'admin' ? 'مدير النظام العام' : 'موظف / مسوق عقاري';
+    window.nav('map');
     try {
       const ui = await getDoc(doc(db, 'settings', 'ui'));
       if(ui.exists()) {
         if(ui.data().theme) document.body.className = ui.data().theme;
         if(ui.data().logo) { const img = document.getElementById('dev-logo'); img.src = ui.data().logo; img.style.display = 'block'; }
       }
+      loadNotifs();
     } catch(e) {}
-    loadNotifs().catch(()=>{});
-    window.nav('map');
   }
 
   async function addNotif(txt) { try { await addDoc(collection(db, 'notifs'), { txt, readBy: [], time: Date.now() }); loadNotifs(); } catch(e){} }
@@ -243,24 +274,21 @@
 
   window.nav = async (id) => {
     curTab = id;
-    const list = document.getElementById('nav-list'); list.innerHTML = '';
-    navItems.forEach(item => {
-      if(item.admin && me.role !== 'admin') return;
-      if(me.role !== 'admin' && me.allowed && !me.allowed.includes(item.id)) return;
-      const div = document.createElement('div');
-      div.className = 'nav-item' + (curTab === item.id ? ' active' : '');
-      div.innerHTML = `<span>${item.title}</span>${item.badge?`<span class="nav-cnt" id="t-badge">0</span>`:''}`;
-      div.onclick = () => window.nav(item.id);
-      list.appendChild(div);
-    });
-    try {
-      const tSnap = await getDocs(collection(db, 'tasks'));
-      const b = document.getElementById('t-badge');
-      if(b) b.innerText = tSnap.docs.filter(x => !x.data().done).length;
-    } catch(e) {}
-    try { await renderView(id); } catch(e) { document.getElementById('view').innerHTML = `<div class="card"><h3>تنبيه</h3><p>${e.message}</p></div>`; }
+    const list = document.getElementById('nav-list');
+    if(list) {
+      list.innerHTML = '';
+      navItems.forEach(item => {
+        if(item.admin && me.role !== 'admin') return;
+        if(me.role !== 'admin' && me.allowed && !me.allowed.includes(item.id)) return;
+        const div = document.createElement('div');
+        div.className = 'nav-item' + (curTab === item.id ? ' active' : '');
+        div.innerHTML = `<span>${item.title}</span>${item.badge?`<span class="nav-cnt" id="t-badge">0</span>`:''}`;
+        div.onclick = () => window.nav(item.id);
+        list.appendChild(div);
+      });
+    }
+    try { await renderView(id); } catch(e) { console.error(e); }
   };
-
   async function renderView(id) {
     const v = document.getElementById('view');
     if(id === 'map') {
