@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>F-plus</title>
+<title>F-plus | نظام الإدارة المتكامل</title>
 <link rel="manifest" href="manifest.json">
 <style id="g-fonts"></style>
 <style>
@@ -12,105 +12,118 @@
   body { font-family: 'Tajawal', Tahoma, sans-serif; margin: 0; background: var(--bg); background-size: cover; background-position: center; background-attachment: fixed; display: flex; height: 100vh; color: #1e293b; }
   input, select, textarea, button { font-family: 'Tajawal', Tahoma, sans-serif; }
   svg { width: 18px !important; height: 18px !important; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-  #auth { position: fixed; inset: 0; background: radial-gradient(circle at top right, var(--primary) 0%, var(--side) 75%); display: flex; align-items: center; justify-content: center; z-index: 10; padding: 15px; transition: background 0.4s ease; }
-  .box { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(20px); padding: 38px 30px; border-radius: 26px; width: 100%; max-width: 390px; text-align: center; box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.6); }
-  .logo-badge { width: 58px; height: 58px; border-radius: 18px; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px; box-shadow: 0 10px 20px -5px rgba(0,0,0,0.25); }
-  .logo-badge svg { width: 28px !important; height: 28px !important; }
-  .box h2 { margin: 0 0 6px 0; font-size: 24px; color: #0f172a; font-weight: 800; }
-  .box p.sub { margin: 0 0 20px 0; font-size: 13px; color: #64748b; }
-  .input-group { position: relative; margin: 10px 0; }
-  .input-group svg { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: #94a3b8; pointer-events: none; }
-  .input-group input { padding-right: 42px; margin: 0; }
-  input, select, textarea { width: 100%; padding: 12px 14px; margin: 8px 0; border: 1.5px solid #e2e8f0; border-radius: 12px; background: rgba(255, 255, 255, 0.9); font-size: 14px; transition: all 0.25s ease; }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12); background: #fff; }
-  button { width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 14px; margin-top: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); transition: all 0.25s ease; }
-  button:hover { transform: translateY(-2px); filter: brightness(1.06); }
-  .sec { background: #f1f5f9; color: #475569; box-shadow: none; border: 1px solid #cbd5e1; }
-  .btn-sm { width: auto; padding: 6px 12px; margin: 2px; font-size: 12px; border-radius: 8px; box-shadow: none; }
+  #auth { position: fixed; inset: 0; background: radial-gradient(circle at top right, var(--primary) 0%, var(--side) 75%); display: flex; align-items: center; justify-content: center; z-index: 20; padding: 15px; }
+  .box { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); padding: 32px 26px; border-radius: 24px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.5); }
+  .logo-badge { width: 54px; height: 54px; border-radius: 16px; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+  .tabs { display: flex; gap: 6px; background: #f1f5f9; padding: 4px; border-radius: 12px; margin-bottom: 14px; }
+  .tab { flex: 1; padding: 8px; border-radius: 9px; font-size: 13px; font-weight: bold; cursor: pointer; color: #64748b; }
+  .tab.active { background: #fff; color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  input, select, textarea { width: 100%; padding: 11px 13px; margin: 6px 0; border: 1.5px solid #e2e8f0; border-radius: 11px; background: #fff; font-size: 14px; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+  button { width: 100%; padding: 11px; background: var(--primary); color: #fff; border: none; border-radius: 11px; cursor: pointer; font-weight: 700; font-size: 14px; margin-top: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s; }
+  button:hover { filter: brightness(1.06); }
+  .sec { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+  .btn-sm { width: auto; padding: 6px 12px; margin: 2px; font-size: 12px; border-radius: 8px; }
   .btn-del { background: #ef4444; color: #fff; border: none; }
   #app { display: none; width: 100%; height: 100vh; }
-  .side { width: 250px; background: var(--side); color: #fff; padding: 22px 16px; display: flex; flex-direction: column; box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15); z-index: 5; }
-  .brand { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 24px; font-weight: 800; padding-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); margin-bottom: 16px; }
-  .item { padding: 12px 16px; margin: 5px 0; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 15px; color: rgba(255, 255, 255, 0.85); transition: all 0.2s ease; }
-  .item:hover { background: var(--primary); color: #fff; transform: translateX(-4px); }
-  .main { flex: 1; padding: 28px; overflow-y: auto; }
-  .card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(14px); padding: 24px; border-radius: 18px; margin-bottom: 22px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07); border: 1px solid rgba(255, 255, 255, 0.65); }
-  .card h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 16px 0; font-size: 19px; color: #0f172a; border-bottom: 1px solid rgba(0, 0, 0, 0.06); padding-bottom: 12px; }
-  table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 8px; }
-  th { background: rgba(241, 245, 249, 0.8); color: #475569; font-weight: 700; font-size: 13px; padding: 12px; text-align: right; border-bottom: 2px solid #e2e8f0; }
-  td { border-bottom: 1px solid #f1f5f9; padding: 13px 12px; text-align: right; font-size: 14px; }
-  .color-row { display: flex; align-items: center; gap: 14px; margin: 12px 0 20px 0; }
-  .color-dot { width: 28px !important; height: 28px !important; border-radius: 50%; padding: 0; margin: 0; border: 3px solid #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25); cursor: pointer; transition: transform 0.2s; }
-  .color-dot:hover { transform: scale(1.22); }
-  @media (max-width: 768px) {
-    #app { flex-direction: column; }
-    .side { width: 100%; flex-direction: row; overflow-x: auto; padding: 10px; }
-    .brand { display: none; }
-    .item { white-space: nowrap; margin: 0 4px; padding: 9px 14px; }
-    .main { padding: 16px; }
-  }
+  .side { width: 250px; background: var(--side); color: #fff; padding: 20px 15px; display: flex; flex-direction: column; z-index: 5; }
+  .brand { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 22px; font-weight: 800; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 14px; }
+  .item { padding: 11px 14px; margin: 4px 0; border-radius: 11px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(255,255,255,0.88); transition: 0.2s; }
+  .item:hover { background: var(--primary); color: #fff; transform: translateX(-3px); }
+  .content-wrap { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .topbar { background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,0.06); position: relative; z-index: 8; }
+  .bell-btn { position: relative; background: #f1f5f9; color: #0f172a; width: 40px; height: 40px; border-radius: 12px; padding: 0; margin: 0; }
+  .badge { position: absolute; top: -4px; left: -4px; background: #ef4444; color: #fff; font-size: 11px; font-weight: bold; padding: 2px 6px; border-radius: 10px; }
+  .notif-drop { display: none; position: absolute; left: 24px; top: 58px; width: 320px; max-height: 360px; overflow-y: auto; background: #fff; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); border: 1px solid #e2e8f0; padding: 14px; z-index: 30; }
+  .main { flex: 1; padding: 24px; overflow-y: auto; }
+  .card { background: rgba(255,255,255,0.92); backdrop-filter: blur(14px); padding: 22px; border-radius: 18px; margin-bottom: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.06); border: 1px solid rgba(255,255,255,0.7); }
+  .card h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 14px 0; font-size: 18px; color: #0f172a; border-bottom: 1px solid rgba(0,0,0,0.06); padding-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th { background: #f8fafc; color: #475569; font-size: 13px; padding: 10px; text-align: right; border-bottom: 2px solid #e2e8f0; }
+  td { border-bottom: 1px solid #f1f5f9; padding: 11px 10px; text-align: right; font-size: 13px; }
+  .color-row { display: flex; align-items: center; gap: 12px; margin: 10px 0 16px 0; flex-wrap: wrap; }
+  .color-dot { width: 28px !important; height: 28px !important; border-radius: 50%; padding: 0; margin: 0; border: 3px solid #fff; box-shadow: 0 3px 8px rgba(0,0,0,0.25); cursor: pointer; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 40; align-items: center; justify-content: center; padding: 15px; }
+  @media (max-width: 768px) { #app { flex-direction: column; } .side { width: 100%; flex-direction: row; overflow-x: auto; padding: 8px; } .brand { display: none; } .item { white-space: nowrap; margin: 0 3px; } .main { padding: 14px; } }
 </style>
 </head>
 <body>
-
 <div id="auth">
-  <div class="box" id="f-in">
+  <div class="box">
     <div class="logo-badge"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
-    <h2>تطبيق F-plus</h2>
-    <p class="sub">بوابة الإدارة والعمل الجماعي الذكية</p>
-    <div class="input-group">
-      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <input id="u" placeholder="اسم المستخدم">
+    <h2 style="margin:0 0 4px 0;">تطبيق F-plus</h2>
+    <p style="margin:0 0 14px 0;font-size:13px;color:#64748b;">نظام الإدارة المتكامل وحجز المعاملات</p>
+    <div class="tabs">
+      <div class="tab active" id="t-in" onclick="window.swAuth('in')">تسجيل الدخول</div>
+      <div class="tab" id="t-code" onclick="window.swAuth('code')">تفعيل بالكود السري</div>
+      <div class="tab" id="t-up" onclick="window.swAuth('up')">طلب جديد</div>
     </div>
-    <div class="input-group">
-      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    <div id="f-in">
+      <input id="u" placeholder="اسم المستخدم (Username)">
       <input id="p" type="password" placeholder="كلمة المرور">
+      <button type="button" onclick="window.doLogin()">دخول للنظام</button>
     </div>
-    <button type="button" onclick="window.doLogin()">تسجيل الدخول</button>
-    <button type="button" class="sec" onclick="document.getElementById('f-in').style.display='none';document.getElementById('f-up').style.display='block';">إنشاء حساب عضو جديد</button>
-    <p id="m1" style="color:#ef4444;font-size:13px;margin-top:10px;"></p>
-  </div>
-  <div class="box" id="f-up" style="display:none;">
-    <div class="logo-badge"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></div>
-    <h2>انضمام جديد</h2>
-    <p class="sub">أدخل بياناتك لإرسال طلب التفعيل للمدير</p>
-    <input id="rn" placeholder="الاسم الكامل">
-    <input id="ru" placeholder="اسم مستخدم إنجليزي">
-    <input id="rp" type="password" placeholder="كلمة مرور (6 خانات فأكثر)">
-    <button type="button" onclick="window.doReg()">إرسال طلب الانضمام</button>
-    <button type="button" class="sec" onclick="document.getElementById('f-up').style.display='none';document.getElementById('f-in').style.display='block';">العودة لتسجيل الدخول</button>
-    <p id="m2" style="color:#ef4444;font-size:13px;margin-top:10px;"></p>
+    <div id="f-code" style="display:none;">
+      <input id="cu" placeholder="اسم المستخدم المسجل لك">
+      <input id="cc" placeholder="الكود السري المرسل من الإدارة">
+      <input id="cp" type="password" placeholder="كلمة المرور الجديدة (6 خانات)">
+      <button type="button" onclick="window.doCodeAct()">تفعيل الحساب والدخول</button>
+    </div>
+    <div id="f-up" style="display:none;">
+      <input id="rn" placeholder="الاسم الكامل">
+      <input id="rph" placeholder="رقم الجوال (05xxxxxxxx)">
+      <input id="ru" placeholder="اسم مستخدم إنجليزي">
+      <input id="rp" type="password" placeholder="كلمة مرور (6 خانات فأكثر)">
+      <button type="button" onclick="window.doReg()">إرسال طلب الانضمام</button>
+    </div>
+    <p id="m1" style="color:#ef4444;font-size:13px;margin-top:8px;"></p>
   </div>
 </div>
 
-<div id="wait" style="display:none; width:100%; align-items:center; justify-content:center;">
-  <div class="box"><h2>حسابك قيد المراجعة</h2><button onclick="location.reload()">تحديث</button></div>
-</div>
+<div id="wait" style="display:none; width:100%; align-items:center; justify-content:center;"><div class="box"><h2>حسابك قيد المراجعة</h2><button onclick="location.reload()">تحديث</button></div></div>
 
 <div id="app">
   <div class="side">
-    <div class="brand">
-      <svg viewBox="0 0 24 24" stroke="#38bdf8" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-      <span>F-plus</span>
-    </div>
+    <div class="brand"><svg viewBox="0 0 24 24" stroke="#38bdf8" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>F-plus</span></div>
     <div id="menu"></div>
-    <button class="sec" onclick="window.doOut()" style="margin-top:auto;">
-      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-      <span>خروج</span>
-    </button>
+    <button class="sec" onclick="window.doOut()" style="margin-top:auto;">خروج</button>
   </div>
-  <div class="main" id="view"></div>
+  <div class="content-wrap">
+    <div class="topbar">
+      <div><b id="top-name"></b> <small id="top-role" style="background:#e2e8f0;padding:2px 8px;border-radius:10px;margin-right:6px;"></small></div>
+      <button class="bell-btn" onclick="window.toggleNotifs()">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="badge" id="notif-cnt" style="display:none;">0</span>
+      </button>
+      <div class="notif-drop" id="notif-box"></div>
+    </div>
+    <div class="main" id="view"></div>
+  </div>
+</div>
+
+<div class="modal" id="edit-user-modal">
+  <div class="box" style="text-align:right;max-width:420px;">
+    <h3 style="margin-top:0;">تعديل بيانات العضو</h3>
+    <input type="hidden" id="eu-id">
+    <label style="font-size:12px;">الاسم الكامل:</label><input id="eu-name">
+    <label style="font-size:12px;">يوزر الدخول:</label><input id="eu-user">
+    <label style="font-size:12px;">رقم الجوال:</label><input id="eu-phone">
+    <label style="font-size:12px;">الكود السري للتفعيل:</label><input id="eu-code" placeholder="مثال: 8844">
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <button onclick="window.saveUserEdit()">حفظ التعديلات</button>
+      <button class="sec" onclick="document.getElementById('edit-user-modal').style.display='none'">إلغاء</button>
+    </div>
+  </div>
 </div>
 <script type="module">
   const gf = "https://fonts.googleapis" + ".com/css2?family=Tajawal:wght@400;500;700;800&display=swap";
   document.getElementById('g-fonts').textContent = `@import url('${gf}');`;
-
   const u1 = "https://www.gstatic" + ".com/firebasejs/10.8.0/firebase-app.js";
   const u2 = "https://www.gstatic" + ".com/firebasejs/10.8.0/firebase-auth.js";
   const u3 = "https://www.gstatic" + ".com/firebasejs/10.8.0/firebase-firestore.js";
   const { initializeApp } = await import(u1);
   const { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } = await import(u2);
-  const { getFirestore, doc, setDoc, getDoc, collection, getDocs, updateDoc, deleteDoc, addDoc } = await import(u3);
+  const { getFirestore, doc, setDoc, getDoc, collection, getDocs, updateDoc, deleteDoc, addDoc, query, where } = await import(u3);
 
   const app = initializeApp({
     apiKey: "AIzaSyDtVi8oqsw7mXKQebxxuGEhUUGdqyZVqCM",
@@ -125,13 +138,19 @@
   let me = null, secs = [], cfg = { primary: '#2563eb', side: '#0f172a', bg: '#f1f5f9', bgImg: '' };
 
   const icons = {
+    deals: '<svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>',
     home: '<svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
     alerts: '<svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
     reports: '<svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
     acc: '<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
-    cli: '<svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    cli: '<svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>',
     def: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>',
     adm: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
+  };
+
+  window.swAuth = (t) => {
+    ['in','code','up'].forEach(x => { document.getElementById('f-'+x).style.display = x===t?'block':'none'; document.getElementById('t-'+x).className = x===t?'tab active':'tab'; });
+    document.getElementById('m1').innerText = '';
   };
 
   function applyStyle(c) {
@@ -148,18 +167,33 @@
   window.doLogin = async () => {
     document.getElementById('m1').innerText = 'جاري الدخول...';
     try { await signInWithEmailAndPassword(auth, document.getElementById('u').value.trim().toLowerCase() + '@fplus.local', document.getElementById('p').value); }
-    catch(e) { document.getElementById('m1').innerText = 'خطأ في البيانات'; }
+    catch(e) { document.getElementById('m1').innerText = 'خطأ في اسم المستخدم أو كلمة المرور'; }
+  };
+
+  window.doCodeAct = async () => {
+    const u = document.getElementById('cu').value.trim().toLowerCase(), code = document.getElementById('cc').value.trim(), p = document.getElementById('cp').value;
+    if(!u || !code || p.length < 6) { document.getElementById('m1').innerText = 'أكمل البيانات وكلمة المرور 6 خانات'; return; }
+    document.getElementById('m1').innerText = 'جاري التحقق من الكود...';
+    const q = await getDocs(query(collection(db, 'users'), where('username', '==', u), where('secretCode', '==', code)));
+    if(q.empty) { document.getElementById('m1').innerText = 'اسم المستخدم أو الكود السري غير صحيح'; return; }
+    const preDoc = q.docs[0];
+    try {
+      const c = await createUserWithEmailAndPassword(auth, u + '@fplus.local', p);
+      await setDoc(doc(db, 'users', c.user.uid), { ...preDoc.data(), status: 'active', secretCode: '' });
+      await deleteDoc(doc(db, 'users', preDoc.id));
+      location.reload();
+    } catch(e) { document.getElementById('m1').innerText = 'الحساب مفعل مسبقاً، جرب تسجيل الدخول'; }
   };
 
   window.doReg = async () => {
-    const n = document.getElementById('rn').value.trim(), u = document.getElementById('ru').value.trim().toLowerCase(), p = document.getElementById('rp').value;
-    if(!n || !u || p.length < 6) { document.getElementById('m2').innerText = 'أكمل الحقول وكلمة المرور 6 خانات'; return; }
-    document.getElementById('m2').innerText = 'جاري التسجيل...';
+    const n = document.getElementById('rn').value.trim(), ph = document.getElementById('rph').value.trim(), u = document.getElementById('ru').value.trim().toLowerCase(), p = document.getElementById('rp').value;
+    if(!n || !u || p.length < 6) { document.getElementById('m1').innerText = 'أكمل الحقول وكلمة المرور 6 خانات'; return; }
+    document.getElementById('m1').innerText = 'جاري التسجيل...';
     try {
       const c = await createUserWithEmailAndPassword(auth, u + '@fplus.local', p);
       const s = await getDocs(collection(db, 'users'));
       const adm = s.empty;
-      await setDoc(doc(db, 'users', c.user.uid), { fullName: n, username: u, role: adm ? 'admin' : 'user', status: adm ? 'active' : 'pending', allowedSections: [] });
+      await setDoc(doc(db, 'users', c.user.uid), { fullName: n, phone: ph, username: u, role: adm ? 'admin' : 'user', status: adm ? 'active' : 'pending', allowedSections: adm ? ['deals'] : ['deals'], secretCode: '' });
       if(adm) {
         const d = [
           {id:'home',title:'الرئيسية',options:['تعميم','ملاحظة'],order:1,disabled:false},
@@ -171,7 +205,42 @@
         for(const x of d) await setDoc(doc(db, 'sections', x.id), x);
       }
       location.reload();
-    } catch(e) { document.getElementById('m2').innerText = 'خطأ: ' + e.message; }
+    } catch(e) { document.getElementById('m1').innerText = 'خطأ: ' + e.message; }
+  };
+
+  async function pushNotif(title, toUid = 'all') {
+    await addDoc(collection(db, 'notifs'), { title, to: toUid, readBy: [], time: Date.now() });
+  }
+
+  window.toggleNotifs = async () => {
+    const box = document.getElementById('notif-box');
+    box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    if(box.style.display === 'block') loadNotifs();
+  };
+
+  async function loadNotifs() {
+    const snap = await getDocs(collection(db, 'notifs'));
+    let list = [];
+    snap.forEach(x => {
+      const d = x.data();
+      if(d.to === 'all' || d.to === me.uid || me.role === 'admin') list.push({ id: x.id, ...d });
+    });
+    list.sort((a, b) => b.time - a.time);
+    const unread = list.filter(x => !(x.readBy || []).includes(me.uid));
+    const cnt = document.getElementById('notif-cnt');
+    cnt.style.display = unread.length ? 'inline-block' : 'none';
+    cnt.innerText = unread.length;
+    document.getElementById('notif-box').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:8px;"><b>التنبيهات (${unread.length})</b><button class="btn-sm sec" onclick="window.markAllRead()">تحديد الكل كمقروء</button></div>` +
+      (list.slice(0, 15).map(n => `<div style="padding:8px;border-radius:8px;background:${(n.readBy||[]).includes(me.uid)?'#fff':'#eff6ff'};margin-bottom:6px;font-size:13px;">${n.title}</div>`).join('') || '<small style="color:#94a3b8;">لا توجد إشعارات</small>');
+  }
+
+  window.markAllRead = async () => {
+    const snap = await getDocs(collection(db, 'notifs'));
+    for(const x of snap.docs) {
+      const rb = x.data().readBy || [];
+      if(!rb.includes(me.uid)) { rb.push(me.uid); await updateDoc(doc(db, 'notifs', x.id), { readBy: rb }); }
+    }
+    loadNotifs();
   };
 
   onAuthStateChanged(auth, async (u) => {
@@ -183,6 +252,9 @@
     document.getElementById('auth').style.display='none';
     if(me.status === 'pending') { document.getElementById('wait').style.display='flex'; return; }
     document.getElementById('app').style.display='flex';
+    document.getElementById('top-name').innerText = me.fullName;
+    document.getElementById('top-role').innerText = me.role === 'admin' ? 'مدير النظام العام' : 'عضو / مسوق';
+    loadNotifs();
     await renderMenu();
   });
 
@@ -191,6 +263,11 @@
     secs = []; snap.forEach(x => secs.push(x.data()));
     secs.sort((a, b) => (a.order || 99) - (b.order || 99));
     const m = document.getElementById('menu'); m.innerHTML = '';
+
+    const dealBtn = document.createElement('div'); dealBtn.className = 'item';
+    dealBtn.innerHTML = icons.deals + '<span>حجز وتنفيذ المعاملات</span>';
+    dealBtn.onclick = showDeals; m.appendChild(dealBtn);
+
     secs.forEach(s => {
       if (s.disabled) return;
       if(me.role === 'admin' || me.allowedSections.includes(s.id)) {
@@ -204,128 +281,144 @@
       a.innerHTML = icons.adm + '<span>إدارة النظام</span>';
       a.onclick=showAdm; m.appendChild(a);
     }
-    if(m.firstChild) m.firstChild.click();
-    else document.getElementById('view').innerHTML = '<div class="card"><h3>مرحباً بك في F-plus</h3><p>لا توجد أقسام مفعلة حالياً.</p></div>';
+    dealBtn.click();
   }
-  async function showSec(s) {
-    const v = document.getElementById('view');
-    const opts = (s.options && s.options.length) ? s.options : ['عام'];
 
+  async function showDeals() {
+    const v = document.getElementById('view');
+    const snap = await getDocs(collection(db, 'deals'));
+    let deals = [];
+    snap.forEach(x => {
+      const d = x.data();
+      if(me.role === 'admin' || d.byUid === me.uid) deals.push({ id: x.id, ...d });
+    });
+    deals.sort((a, b) => b.time - a.time);
+    const totalComm = deals.filter(x => x.status === 'approved').reduce((sum, x) => sum + (x.totalComm || 0), 0);
+
+    v.innerHTML = `<div class="card"><h3>${icons.deals} حجز أرض وإرسال المعاملة للتنفيذ</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <input id="d-cli" placeholder="اسم العميل المستفيد *">
+        <input id="d-land" placeholder="رقم / اسم الأرض المعتمدة *">
+      </div>
+      <input id="d-add" type="number" placeholder="مبلغ بند الإضافة (فوق السعر المحدد) - ر.س" oninput="window.calcComm()">
+      <div style="background:#eff6ff;border:1px solid #bfdbfe;padding:12px;border-radius:12px;margin:8px 0;font-size:14px;">
+        عمولتك المباشرة من بند الإضافة (2.5%): <b id="c-val" style="color:var(--primary);font-size:16px;">0 ر.س</b>
+        <span style="color:#059669;font-weight:bold;"> + 500 ر.س مكافأة تحصيل ثابتة بعد الاعتماد</span>
+      </div>
+      <p style="font-size:13px;color:#475569;margin:8px 0 4px 0;"><b>مرفقات العميل الـ 5 (روابط المستندات أو ملاحظاتها):</b></p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <input id="m-simah" placeholder="1- برنت سمة *">
+        <input id="m-id" placeholder="2- هوية العميل *">
+        <input id="m-sal" placeholder="3- تعريف بالراتب *">
+        <input id="m-chk" placeholder="4- الشيكات *">
+      </div>
+      <input id="m-oth" placeholder="5- ملحقات أخرى (اختياري)">
+      <button onclick="window.submitDeal()">تأكيد حجز الأرض وإرسال للتنفيذ</button>
+    </div>
+
+    <div class="card"><h3>📊 سجل المعاملات والعمولات (إجمالي المعتمد: <span style="color:#059669;">${totalComm} ر.س</span>)</h3>
+      <table><tr><th>العميل / الأرض</th><th>بند الإضافة</th><th>العمولة + المكافأة</th><th>المرفقات</th><th>الحالة</th>${me.role==='admin'?'<th>إجراء التنفيذ</th>':''}</tr>
+      ${deals.map(d => `<tr>
+        <td><b>${d.client}</b><br><small>${d.land} (بواسطة: ${d.byName})</small></td>
+        <td>${d.addAmount} ر.س</td>
+        <td><b>${d.totalComm} ر.س</b></td>
+        <td><small>سمة: ${d.mSimah}<br>هوية: ${d.mId}<br>راتب: ${d.mSal}<br>شيكات: ${d.mChk}${d.contract?'<br><b style="color:#059669;">العقد/السند: '+d.contract+'</b>':''}</small></td>
+        <td><span style="padding:3px 10px;border-radius:10px;font-size:12px;background:${d.status==='approved'?'#dcfce7':'#fef3c7'};color:${d.status==='approved'?'#166534':'#92400e'};">${d.status==='approved'?'معتمدة للمحاسبة':'قيد التنفيذ'}</span></td>
+        ${me.role==='admin'?`<td>${d.status!=='approved'?`<button class="btn-sm" onclick="window.approveDeal('${d.id}')">إرفاق العقد واعتماد</button>`:'✅'} <button class="btn-sm btn-del" onclick="window.delDeal('${d.id}')">حذف</button></td>`:''}
+      </tr>`).join('')}
+      </table>
+    </div>`;
+  }
+  window.calcComm = () => { const val = parseFloat(document.getElementById('d-add').value) || 0; document.getElementById('c-val').innerText = (val * 0.025).toFixed(2) + ' ر.س'; };
+  window.submitDeal = async () => {
+    const client = document.getElementById('d-cli').value.trim(), land = document.getElementById('d-land').value.trim(), addAmount = parseFloat(document.getElementById('d-add').value) || 0;
+    const mSimah = document.getElementById('m-simah').value.trim(), mId = document.getElementById('m-id').value.trim(), mSal = document.getElementById('m-sal').value.trim(), mChk = document.getElementById('m-chk').value.trim();
+    if(!client || !land || !mSimah || !mId || !mSal || !mChk) return alert('يرجى تعبئة بيانات العميل والأرض والمرفقات الأساسية الـ 4');
+    await addDoc(collection(db, 'deals'), { client, land, addAmount, totalComm: (addAmount * 0.025) + 500, mSimah, mId, mSal, mChk, mOth: document.getElementById('m-oth').value.trim(), byUid: me.uid, byName: me.fullName, status: 'pending', time: Date.now() });
+    await pushNotif(`🏢 حجز معاملة جديدة للعميل (${client}) بواسطة ${me.fullName}`); showDeals();
+  };
+  window.approveDeal = async (id) => { const contract = prompt('أدخل رقم أو رابط العقد والسند لأمر لإرساله للمحاسبة:'); if(!contract?.trim()) return; await updateDoc(doc(db, 'deals', id), { status: 'approved', contract: contract.trim() }); await pushNotif(`✅ تم اعتماد معاملة وإرفاق العقد والسند (${contract.trim()})`); showDeals(); };
+  window.delDeal = async (id) => { if(confirm('حذف المعاملة؟')) { await deleteDoc(doc(db, 'deals', id)); showDeals(); } };
+
+  async function showSec(s) {
+    const v = document.getElementById('view'), opts = (s.options && s.options.length) ? s.options : ['عام'];
     if (me.role === 'admin') {
       const uSnap = await getDocs(collection(db, 'users'));
       let usersOpts = '<option value="all">📢 جميع الأعضاء</option>';
-      uSnap.forEach(x => {
-        const d = x.data();
-        if (d.role !== 'admin' && d.status === 'active') usersOpts += `<option value="${x.id}">👤 ${d.fullName}</option>`;
-      });
-
-      v.innerHTML = `<div class="card"><h3>${icons[s.id] || icons.def} ${s.title} (إرسال جديد)</h3>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <div><label style="font-size:13px;color:#64748b;">التفرع:</label><select id="t">${opts.map(o=>`<option>${o}</option>`).join('')}</select></div>
-          <div><label style="font-size:13px;color:#64748b;">المستلم:</label><select id="to-user">${usersOpts}</select></div>
-        </div>
-        <input id="ti" placeholder="العنوان الرئيسي">
-        <textarea id="de" rows="3" placeholder="اكتب التفاصيل هنا..."></textarea>
-        <button id="sv">حفظ وإرسال</button></div>
-        <div id="ls"></div>`;
-
+      uSnap.forEach(x => { const d = x.data(); if (d.role !== 'admin' && d.status === 'active') usersOpts += `<option value="${x.id}">👤 ${d.fullName}</option>`; });
+      v.innerHTML = `<div class="card"><h3>${icons[s.id] || icons.def} ${s.title}</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><select id="t">${opts.map(o=>`<option>${o}</option>`).join('')}</select><select id="to-user">${usersOpts}</select></div><input id="ti" placeholder="العنوان الرئيسي"><textarea id="de" rows="3" placeholder="التفاصيل..."></textarea><button id="sv">حفظ وإرسال</button></div><div id="ls"></div>`;
       document.getElementById('sv').onclick = async () => {
-        if(!document.getElementById('ti').value.trim()) return alert('يرجى كتابة العنوان');
-        const sel = document.getElementById('to-user');
-        const toId = sel.value;
-        const toName = sel.options[sel.selectedIndex].text.replace(/^[^\s]+\s/, '');
-        await addDoc(collection(db, 'records'), {
-          sec: s.id, type: document.getElementById('t').value, title: document.getElementById('ti').value,
-          details: document.getElementById('de').value, by: me.fullName, to: toId, toName: toId === 'all' ? 'الجميع' : toName, time: Date.now(), replies: []
-        });
-        showSec(s);
+        if(!document.getElementById('ti').value.trim()) return alert('اكتب العنوان');
+        const sel = document.getElementById('to-user'), toId = sel.value, toName = sel.options[sel.selectedIndex].text.replace(/^[^\s]+\s/, '');
+        await addDoc(collection(db, 'records'), { sec: s.id, type: document.getElementById('t').value, title: document.getElementById('ti').value, details: document.getElementById('de').value, by: me.fullName, to: toId, toName: toId === 'all' ? 'الجميع' : toName, time: Date.now(), replies: [] });
+        await pushNotif(`📩 رسالة جديدة في (${s.title}): ${document.getElementById('ti').value}`, toId); showSec(s);
       };
-    } else {
-      v.innerHTML = `<div class="card"><h3>${icons[s.id] || icons.def} ${s.title}</h3><p style="color:#64748b;margin:0;font-size:14px;">الرسائل والتعميمات الواردة إليك (يمكنك كتابة ردك أسفل كل رسالة)</p></div><div id="ls"></div>`;
-    }
-
+    } else { v.innerHTML = `<div class="card"><h3>${icons[s.id] || icons.def} ${s.title}</h3></div><div id="ls"></div>`; }
     getDocs(collection(db, 'records')).then(r => {
       let rows = [];
-      r.forEach(x => {
-        const d = x.data();
-        if (d.sec === s.id && (me.role === 'admin' || !d.to || d.to === 'all' || d.to === me.uid)) rows.push({ id: x.id, ...d });
-      });
+      r.forEach(x => { const d = x.data(); if (d.sec === s.id && (me.role === 'admin' || !d.to || d.to === 'all' || d.to === me.uid)) rows.push({ id: x.id, ...d }); });
       rows.sort((a, b) => (b.time || 0) - (a.time || 0));
-
-      let h = rows.map(d => {
-        const reps = (d.replies || []).map(rep => `
-          <div style="background:#f8fafc;border-right:3px solid var(--primary);padding:8px 12px;border-radius:8px;margin-top:6px;font-size:13px;">
-            <b style="color:var(--primary);">${rep.by}:</b> <span>${rep.text}</span>
-          </div>`).join('');
-
-        return `<div class="card" style="padding:18px;margin-bottom:14px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-            <div>
-              <span style="background:#e2e8f0;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:bold;">${d.type}</span>
-              ${me.role === 'admin' ? `<span style="background:${(!d.to||d.to==='all')?'#dbeafe':'#fef3c7'};color:${(!d.to||d.to==='all')?'#1e40af':'#92400e'};padding:3px 10px;border-radius:12px;font-size:12px;margin-right:6px;">إلى: ${d.toName || 'الجميع'}</span>` : `<span style="color:#64748b;font-size:12px;margin-right:6px;">من: ${d.by}</span>`}
-            </div>
-            ${me.role === 'admin' ? `<button class="btn-sm btn-del" onclick="window.delRec('${d.id}', '${s.id}')">حذف</button>` : ''}
-          </div>
-          <h4 style="margin:6px 0;font-size:16px;color:#0f172a;">${d.title}</h4>
-          <p style="margin:0 0 12px 0;color:#475569;font-size:14px;white-space:pre-line;">${d.details || ''}</p>
-          ${reps ? `<div style="margin-bottom:12px;padding-top:8px;border-top:1px dashed #e2e8f0;"><small style="color:#64748b;font-weight:bold;">الردود (${d.replies.length}):</small>${reps}</div>` : ''}
-          <div style="display:flex;gap:8px;margin-top:8px;">
-            <input id="rep-${d.id}" placeholder="اكتب ردك هنا..." style="margin:0;padding:8px 12px;font-size:13px;">
-            <button class="btn-sm" style="margin:0;white-space:nowrap;" onclick="window.sendReply('${d.id}', '${s.id}')">إرسال الرد</button>
-          </div>
-        </div>`;
-      }).join('');
-
-      document.getElementById('ls').innerHTML = rows.length ? h : '<div class="card"><p style="text-align:center;color:#94a3b8;margin:0;">لا توجد بيانات معروضة حالياً.</p></div>';
+      document.getElementById('ls').innerHTML = rows.map(d => {
+        const reps = (d.replies || []).map(rep => `<div style="background:#f8fafc;border-right:3px solid var(--primary);padding:6px 10px;border-radius:8px;margin-top:5px;font-size:13px;"><b>${rep.by}:</b> ${rep.text}</div>`).join('');
+        return `<div class="card"><b>[${d.type}] ${d.title}</b> ${me.role==='admin'?`<button class="btn-sm btn-del" style="float:left;" onclick="window.delRec('${d.id}','${s.id}')">حذف</button>`:''}<p style="color:#475569;font-size:14px;">${d.details||''}</p>${reps}<div style="display:flex;gap:6px;margin-top:8px;"><input id="rep-${d.id}" placeholder="اكتب ردك..." style="margin:0;"><button class="btn-sm" style="margin:0;" onclick="window.sendReply('${d.id}','${s.id}')">رد</button></div></div>`;
+      }).join('') || '<div class="card"><p style="text-align:center;color:#94a3b8;">لا توجد بيانات</p></div>';
     });
   }
 
-  window.sendReply = async (recId, secId) => {
-    const inp = document.getElementById('rep-' + recId);
-    const txt = inp ? inp.value.trim() : '';
-    if (!txt) return;
-    const ref = doc(db, 'records', recId);
-    const snap = await getDoc(ref);
-    if (!snap.exists()) return;
-    const oldReplies = snap.data().replies || [];
-    oldReplies.push({ by: me.fullName, uid: me.uid, text: txt, time: Date.now() });
-    await updateDoc(ref, { replies: oldReplies });
-    const s = secs.find(x => x.id === secId);
-    if (s) showSec(s);
-  };
-  window.delRec = async (recId, secId) => { if(!confirm('حذف هذا السجل؟')) return; await deleteDoc(doc(db, 'records', recId)); const s = secs.find(x => x.id === secId); if(s) showSec(s); };
+  window.sendReply = async (recId, secId) => { const txt = document.getElementById('rep-' + recId)?.value.trim(); if (!txt) return; const ref = doc(db, 'records', recId), snap = await getDoc(ref); if (!snap.exists()) return; const reps = snap.data().replies || []; reps.push({ by: me.fullName, text: txt, time: Date.now() }); await updateDoc(ref, { replies: reps }); showSec(secs.find(x => x.id === secId)); };
+  window.delRec = async (recId, secId) => { if(confirm('حذف؟')) { await deleteDoc(doc(db, 'records', recId)); showSec(secs.find(x => x.id === secId)); } };
+
   let draftOpts = [];
-  window.renderDraftOpts = () => { const box = document.getElementById('draft-tags'); if(box) box.innerHTML = draftOpts.map((o, i) => `<span style="display:inline-flex;align-items:center;gap:6px;background:var(--primary);color:#fff;padding:5px 12px;border-radius:20px;font-size:13px;margin:4px;">${o} <b style="cursor:pointer;" onclick="window.removeDraftOpt(${i})">×</b></span>`).join('') || '<small style="color:#94a3b8;">لم تُضف تفرعات بعد...</small>'; };
-  window.addDraftOpt = () => { const inp = document.getElementById('no-input'); if(inp && inp.value.trim()) { draftOpts.push(inp.value.trim()); inp.value = ''; window.renderDraftOpts(); } };
-  window.removeDraftOpt = (i) => { draftOpts.splice(i, 1); window.renderDraftOpts(); };
+  window.renderDraftOpts = () => { const box = document.getElementById('draft-tags'); if(box) box.innerHTML = draftOpts.map((o, i) => `<span style="background:var(--primary);color:#fff;padding:4px 10px;border-radius:15px;font-size:12px;margin:3px;display:inline-block;">${o} <b style="cursor:pointer;" onclick="draftOpts.splice(${i},1);window.renderDraftOpts();">×</b></span>`).join(''); };
+  window.addDraftOpt = () => { const inp = document.getElementById('no-input'); if(inp?.value.trim()) { draftOpts.push(inp.value.trim()); inp.value = ''; window.renderDraftOpts(); } };
 
   function showAdm() {
     const v = document.getElementById('view');
     getDocs(collection(db, 'users')).then(u => {
-      let uh = '<table><tr><th>الاسم</th><th>الحالة</th><th>الصلاحيات</th><th>تفعيل</th></tr>';
+      let uh = '<table><tr><th>الاسم</th><th>الجوال</th><th>الكود السري</th><th>الصلاحيات</th><th>تحكم</th></tr>';
       u.forEach(x => {
         const d = x.data(); if(d.role==='admin') return;
-        const ch = secs.map(s => `<label style="margin-left:8px;"><input type="checkbox" style="width:auto" ${d.allowedSections?.includes(s.id)?'checked':''} onchange="window.tg('${x.id}','${s.id}',this.checked)">${s.title}</label>`).join('');
-        uh += `<tr><td>${d.fullName}</td><td>${d.status==='active'?'<span style="color:#10b981;font-weight:bold;">مفعل</span>':'<span style="color:#f59e0b;">معلق</span>'}</td><td>${ch}</td><td>${d.status==='pending'?`<button class="btn-sm" onclick="window.ap('${x.id}')">تفعيل</button>`:''}</td></tr>`;
+        const ch = secs.map(s => `<label style="margin-left:6px;"><input type="checkbox" style="width:auto" ${d.allowedSections?.includes(s.id)?'checked':''} onchange="window.tg('${x.id}','${s.id}',this.checked)">${s.title}</label>`).join('');
+        uh += `<tr><td><b>${d.fullName}</b><br><small>@${d.username}</small></td><td>${d.phone||'-'}</td><td><b style="color:var(--primary);">${d.secretCode||'-'}</b></td><td>${ch}</td><td>${d.status==='pending'?`<button class="btn-sm" onclick="window.ap('${x.id}')">تفعيل</button>`:''}<button class="btn-sm sec" onclick="window.openEditUser('${x.id}','${d.fullName}','${d.username}','${d.phone||''}','${d.secretCode||''}')">تعديل</button></td></tr>`;
       });
       let secCards = secs.map((s, idx) => {
-        const tagsHtml = (s.options || []).map((opt, oIdx) => `<span style="display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 12px;border-radius:20px;font-size:13px;margin:4px;"><span style="cursor:pointer;" onclick="window.editOpt('${s.id}', ${oIdx})">${opt} ✎</span><b style="color:#ef4444;cursor:pointer;margin-right:4px;" onclick="window.delOpt('${s.id}', ${oIdx})">×</b></span>`).join('');
-        return `<div style="border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-bottom:14px;background:${s.disabled?'#f8fafc':'#fff'};opacity:${s.disabled?'0.75':'1'};"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid #f1f5f9;padding-bottom:10px;"><div style="display:flex;align-items:center;gap:8px;"><button class="btn-sm sec" onclick="window.mvSec(${idx},-1)">▲</button><button class="btn-sm sec" onclick="window.mvSec(${idx},1)">▼</button><input id="title-${s.id}" value="${s.title}" style="width:180px;margin:0;padding:6px 10px;font-weight:bold;"><button class="btn-sm" onclick="window.saveSecTitle('${s.id}')">حفظ الاسم</button></div><div style="display:flex;align-items:center;gap:8px;"><button class="btn-sm" style="background:${s.disabled?'#10b981':'#f59e0b'};" onclick="window.toggleSecStatus('${s.id}', ${!s.disabled})">${s.disabled?'تفعيل القسم':'تعطيل القسم'}</button><button class="btn-sm btn-del" onclick="window.delSec('${s.id}')">حذف نهائي</button></div></div><div style="margin-top:12px;"><div style="font-size:13px;color:#64748b;margin-bottom:6px;"><b>التفرعات الداخلية:</b></div><div style="margin-bottom:10px;">${tagsHtml || '<small style="color:#94a3b8;">لا توجد تفرعات</small>'}</div><div style="display:flex;gap:8px;max-width:400px;"><input id="new-opt-${s.id}" placeholder="تفرع جديد..." style="margin:0;padding:7px 12px;"><button class="btn-sm" style="margin:0;white-space:nowrap;" onclick="window.addOpt('${s.id}')">+ إضافة</button></div></div></div>`;
+        const tagsHtml = (s.options || []).map((opt, oIdx) => `<span style="background:#f1f5f9;border:1px solid #cbd5e1;padding:4px 10px;border-radius:15px;font-size:12px;margin:3px;display:inline-block;"><span style="cursor:pointer;" onclick="window.editOpt('${s.id}',${oIdx})">${opt} ✎</span> <b style="color:#ef4444;cursor:pointer;" onclick="window.delOpt('${s.id}',${oIdx})">×</b></span>`).join('');
+        return `<div style="border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-bottom:10px;"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;"><div><button class="btn-sm sec" onclick="window.mvSec(${idx},-1)">▲</button><button class="btn-sm sec" onclick="window.mvSec(${idx},1)">▼</button><input id="title-${s.id}" value="${s.title}" style="width:150px;margin:0;padding:5px;"><button class="btn-sm" onclick="window.saveSecTitle('${s.id}')">حفظ</button></div><div><button class="btn-sm" style="background:${s.disabled?'#10b981':'#f59e0b'};" onclick="window.toggleSecStatus('${s.id}',${!s.disabled})">${s.disabled?'تفعيل':'تعطيل'}</button><button class="btn-sm btn-del" onclick="window.delSec('${s.id}')">حذف</button></div></div><div style="margin-top:8px;">${tagsHtml}<div style="display:flex;gap:6px;margin-top:6px;max-width:300px;"><input id="new-opt-${s.id}" placeholder="تفرع جديد..." style="margin:0;padding:5px;"><button class="btn-sm" style="margin:0;" onclick="window.addOpt('${s.id}')">+</button></div></div></div>`;
       }).join('');
-      v.innerHTML = `<div class="card"><h3>${icons.adm} الثيم والخلفية</h3><div class="color-row"><span><b>لون التطبيق:</b></span><button class="color-dot" style="background:#2563eb" onclick="window.saveCfg({primary:'#2563eb',side:'#0f172a',bg:'#f1f5f9'})"></button><button class="color-dot" style="background:#059669" onclick="window.saveCfg({primary:'#059669',side:'#064e3b',bg:'#ecfdf5'})"></button><button class="color-dot" style="background:#7c3aed" onclick="window.saveCfg({primary:'#7c3aed',side:'#2e1065',bg:'#f5f3ff'})"></button><button class="color-dot" style="background:#334155" onclick="window.saveCfg({primary:'#334155',side:'#090d16',bg:'#e2e8f0'})"></button></div><div style="display:flex;gap:8px;max-width:500px;"><input id="bg-url" value="${cfg.bgImg||''}" placeholder="bg.jpeg" style="margin:0;"><button class="btn-sm" style="margin:0;" onclick="window.saveCfg({bgImg:document.getElementById('bg-url').value.trim()})">تطبيق</button><button class="btn-sm btn-del" style="margin:0;" onclick="document.getElementById('bg-url').value='';window.saveCfg({bgImg:''})">إزالة</button></div></div><div class="card"><h3>${icons.def} إنشاء قسم جديد بتفرعاته</h3><div style="display:grid;gap:10px;max-width:550px;"><input id="ns" placeholder="اسم القسم الجديد" style="margin:0;"><div style="display:flex;gap:8px;"><input id="no-input" placeholder="اسم التفرع" style="margin:0;"><button type="button" class="btn-sm sec" style="margin:0;" onclick="window.addDraftOpt()">+ إضافة</button></div><div id="draft-tags" style="padding:8px;background:#f8fafc;border-radius:10px;border:1px dashed #cbd5e1;"></div><button id="as">حفظ واعتماد القسم</button></div></div><div class="card"><h3>📂 إدارة الأقسام والتفرعات</h3>${secCards}</div><div class="card"><h3>${icons.cli} إدارة الأعضاء</h3>${uh}</table></div>`;
-      window.renderDraftOpts();
-      document.getElementById('as').onclick = async () => { const title = document.getElementById('ns').value.trim(); if(!title) return alert('أدخل اسم القسم'); const id = 's_' + Date.now(); await setDoc(doc(db, 'sections', id), { id, title, options: draftOpts.length ? [...draftOpts] : ['عام'], order: secs.length + 1, disabled: false }); draftOpts = []; await renderMenu(); showAdm(); };
+      v.innerHTML = `<div class="card"><h3>${icons.adm} الثيمات (بما فيها البني الصحراوي والوردي) والخلفية</h3>
+        <div class="color-row">
+          <button class="color-dot" title="أزرق رسمي" style="background:#2563eb" onclick="window.saveCfg({primary:'#2563eb',side:'#0f172a',bg:'#f1f5f9'})"></button>
+          <button class="color-dot" title="أخضر زمردي" style="background:#059669" onclick="window.saveCfg({primary:'#059669',side:'#064e3b',bg:'#ecfdf5'})"></button>
+          <button class="color-dot" title="بنفسجي ملكي" style="background:#7c3aed" onclick="window.saveCfg({primary:'#7c3aed',side:'#2e1065',bg:'#f5f3ff'})"></button>
+          <button class="color-dot" title="بني صحراوي" style="background:#b45309" onclick="window.saveCfg({primary:'#b45309',side:'#451a03',bg:'#fffbeb'})"></button>
+          <button class="color-dot" title="وردي أنيق" style="background:#db2777" onclick="window.saveCfg({primary:'#db2777',side:'#500724',bg:'#fdf2f8'})"></button>
+          <button class="color-dot" title="أسود داكن" style="background:#334155" onclick="window.saveCfg({primary:'#334155',side:'#090d16',bg:'#e2e8f0'})"></button>
+        </div>
+        <div style="display:flex;gap:8px;max-width:450px;"><input id="bg-url" value="${cfg.bgImg||''}" placeholder="bg.jpeg" style="margin:0;"><button class="btn-sm" style="margin:0;" onclick="window.saveCfg({bgImg:document.getElementById('bg-url').value.trim()})">تطبيق</button><button class="btn-sm btn-del" style="margin:0;" onclick="document.getElementById('bg-url').value='';window.saveCfg({bgImg:''})">إزالة</button></div>
+      </div>
+      <div class="card"><h3>${icons.cli} إضافة عضو مسبق بكود سري أو إدارة الأعضاء</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;margin-bottom:12px;">
+          <input id="pre-n" placeholder="اسم العضو" style="margin:0;"><input id="pre-u" placeholder="اليوزر بالإنجليزي" style="margin:0;"><input id="pre-c" placeholder="الكود السري" style="margin:0;">
+          <button class="btn-sm" style="margin:0;" onclick="window.addPreUser()">+ إنشاء بكود</button>
+        </div>${uh}</table></div>
+      <div class="card"><h3>${icons.def} إنشاء وإدارة الأقسام وتفرعاتها</h3>
+        <div style="display:flex;gap:6px;margin-bottom:8px;"><input id="ns" placeholder="اسم القسم الجديد" style="margin:0;"><input id="no-input" placeholder="تفرع" style="margin:0;"><button class="btn-sm sec" style="margin:0;" onclick="window.addDraftOpt()">+</button><button class="btn-sm" style="margin:0;" id="as">حفظ القسم</button></div>
+        <div id="draft-tags" style="margin-bottom:12px;"></div>${secCards}</div>`;
+      document.getElementById('as').onclick = async () => { const title = document.getElementById('ns').value.trim(); if(!title) return; const id = 's_' + Date.now(); await setDoc(doc(db, 'sections', id), { id, title, options: draftOpts.length ? [...draftOpts] : ['عام'], order: secs.length + 1, disabled: false }); draftOpts = []; await renderMenu(); showAdm(); };
     });
   }
 
+  window.addPreUser = async () => { const fullName = document.getElementById('pre-n').value.trim(), username = document.getElementById('pre-u').value.trim().toLowerCase(), secretCode = document.getElementById('pre-c').value.trim(); if(!fullName || !username || !secretCode) return alert('أكمل بيانات العضو والكود السري'); await addDoc(collection(db, 'users'), { fullName, username, secretCode, phone: '', role: 'user', status: 'pending', allowedSections: ['deals'] }); showAdm(); };
+  window.openEditUser = (id, name, user, phone, code) => { document.getElementById('eu-id').value = id; document.getElementById('eu-name').value = name; document.getElementById('eu-user').value = user; document.getElementById('eu-phone').value = phone; document.getElementById('eu-code').value = code; document.getElementById('edit-user-modal').style.display = 'flex'; };
+  window.saveUserEdit = async () => { const id = document.getElementById('eu-id').value; await updateDoc(doc(db, 'users', id), { fullName: document.getElementById('eu-name').value.trim(), username: document.getElementById('eu-user').value.trim().toLowerCase(), phone: document.getElementById('eu-phone').value.trim(), secretCode: document.getElementById('eu-code').value.trim() }); document.getElementById('edit-user-modal').style.display = 'none'; showAdm(); };
   window.saveSecTitle = async (id) => { const val = document.getElementById('title-' + id).value.trim(); if(val) { await updateDoc(doc(db, 'sections', id), { title: val }); await renderMenu(); showAdm(); } };
   window.toggleSecStatus = async (id, state) => { await updateDoc(doc(db, 'sections', id), { disabled: state }); await renderMenu(); showAdm(); };
-  window.addOpt = async (id) => { const inp = document.getElementById('new-opt-' + id); const val = inp.value.trim(); if(!val) return; const s = secs.find(x => x.id === id); await updateDoc(doc(db, 'sections', id), { options: [...(s.options || []), val] }); await renderMenu(); showAdm(); };
-  window.editOpt = async (id, idx) => { const s = secs.find(x => x.id === id); const upd = prompt('تعديل التفرع:', s.options[idx]); if(!upd || !upd.trim()) return; const opts = [...s.options]; opts[idx] = upd.trim(); await updateDoc(doc(db, 'sections', id), { options: opts }); await renderMenu(); showAdm(); };
+  window.addOpt = async (id) => { const val = document.getElementById('new-opt-' + id).value.trim(); if(!val) return; const s = secs.find(x => x.id === id); await updateDoc(doc(db, 'sections', id), { options: [...(s.options || []), val] }); await renderMenu(); showAdm(); };
+  window.editOpt = async (id, idx) => { const s = secs.find(x => x.id === id); const upd = prompt('تعديل:', s.options[idx]); if(!upd?.trim()) return; const opts = [...s.options]; opts[idx] = upd.trim(); await updateDoc(doc(db, 'sections', id), { options: opts }); await renderMenu(); showAdm(); };
   window.delOpt = async (id, idx) => { const s = secs.find(x => x.id === id); await updateDoc(doc(db, 'sections', id), { options: s.options.filter((_, i) => i !== idx) }); await renderMenu(); showAdm(); };
   window.saveCfg = async (part) => { applyStyle(part); await setDoc(doc(db, 'settings', 'theme'), cfg); };
-  window.delSec = async (id) => { if(!confirm('حذف القسم نهائياً؟')) return; await deleteDoc(doc(db, 'sections', id)); await renderMenu(); showAdm(); };
-  window.mvSec = async (idx, dir) => { const target = idx + dir; if(target < 0 || target >= secs.length) return; const temp = secs[idx]; secs[idx] = secs[target]; secs[target] = temp; for(let i = 0; i < secs.length; i++) { secs[i].order = i + 1; await updateDoc(doc(db, 'sections', secs[i].id), { order: i + 1 }); } await renderMenu(); showAdm(); };
+  window.delSec = async (id) => { if(confirm('حذف القسم؟')) { await deleteDoc(doc(db, 'sections', id)); await renderMenu(); showAdm(); } };
+  window.mvSec = async (idx, dir) => { const t = idx + dir; if(t < 0 || t >= secs.length) return; const tmp = secs[idx]; secs[idx] = secs[t]; secs[t] = tmp; for(let i = 0; i < secs.length; i++) await updateDoc(doc(db, 'sections', secs[i].id), { order: i + 1 }); await renderMenu(); showAdm(); };
   window.ap = async (id) => { await updateDoc(doc(db, 'users', id), { status: 'active' }); showAdm(); };
   window.tg = async (uid, sid, ok) => { const r = doc(db, 'users', uid); const s = await getDoc(r); let a = s.data().allowedSections || []; if(ok) a.push(sid); else a = a.filter(x => x !== sid); await updateDoc(r, { allowedSections: a }); };
 </script>
