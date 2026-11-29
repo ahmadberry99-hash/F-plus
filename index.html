@@ -243,20 +243,24 @@
 
   window.nav = async (id) => {
     curTab = id;
-    let pendingTasks = 0;
-    try { const tSnap = await getDocs(collection(db, 'tasks')); pendingTasks = tSnap.docs.filter(x => !x.data().done).length; } catch(e) {}
     const list = document.getElementById('nav-list'); list.innerHTML = '';
     navItems.forEach(item => {
       if(item.admin && me.role !== 'admin') return;
       if(me.role !== 'admin' && me.allowed && !me.allowed.includes(item.id)) return;
       const div = document.createElement('div');
       div.className = 'nav-item' + (curTab === item.id ? ' active' : '');
-      div.innerHTML = `<span>${item.title}</span>${item.badge?`<span class="nav-cnt">${pendingTasks}</span>`:''}`;
+      div.innerHTML = `<span>${item.title}</span>${item.badge?`<span class="nav-cnt" id="t-badge">0</span>`:''}`;
       div.onclick = () => window.nav(item.id);
       list.appendChild(div);
     });
+    try {
+      const tSnap = await getDocs(collection(db, 'tasks'));
+      const b = document.getElementById('t-badge');
+      if(b) b.innerText = tSnap.docs.filter(x => !x.data().done).length;
+    } catch(e) {}
     try { await renderView(id); } catch(e) { document.getElementById('view').innerHTML = `<div class="card"><h3>تنبيه</h3><p>${e.message}</p></div>`; }
   };
+
   async function renderView(id) {
     const v = document.getElementById('view');
     if(id === 'map') {
