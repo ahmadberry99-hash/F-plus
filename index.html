@@ -3,51 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MERIDIA HOME | نظام الإدارة المتكامل والأقمار الصناعية</title>
+<title>MERIDIA HOME | نظام الإدارة المتكامل</title>
 <link rel="manifest" href="manifest.json">
 <style id="g-fonts"></style>
 <style>
-  :root { --bg: #0a0a0c; --side: #111115; --card: #18181d; --text: #f8fafc; --muted: #94a3b8; --border: #27272f; --primary: #ffffff; --primary-txt: #09090b; --accent: #10b981; }
-  body.theme-light { --bg: #f1f5f9; --side: #ffffff; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --primary: #0f172a; --primary-txt: #ffffff; --accent: #059669; }
-  body.theme-desert { --bg: #291d12; --side: #1f150c; --card: #362618; --text: #fef3c7; --muted: #d6c5b3; --border: #4a3522; --primary: #d97706; --primary-txt: #ffffff; --accent: #f59e0b; }
-  body.theme-purple { --bg: #170d29; --side: #110821; --card: #22133d; --text: #f5f3ff; --muted: #c4b5fd; --border: #361e61; --primary: #8b5cf6; --primary-txt: #ffffff; --accent: #a78bfa; }
-  body.theme-pink { --bg: #2b0d1b; --side: #1f0813; --card: #3d1226; --text: #fdf2f8; --muted: #f9a8d4; --border: #591a37; --primary: #ec4899; --primary-txt: #ffffff; --accent: #f472b6; }
-
+  :root { --bg: #0a0a0c; --side: #111115; --card: #18181d; --text: #f8fafc; --muted: #94a3b8; --border: #27272f; --primary: #ffffff; --primary-txt: #09090b; }
+  body.theme-light { --bg: #f1f5f9; --side: #ffffff; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --primary: #0f172a; --primary-txt: #ffffff; }
+  body.theme-desert { --bg: #291d12; --side: #1f150c; --card: #362618; --text: #fef3c7; --muted: #d6c5b3; --border: #4a3522; --primary: #d97706; --primary-txt: #ffffff; }
+  body.theme-purple { --bg: #170d29; --side: #110821; --card: #22133d; --text: #f5f3ff; --muted: #c4b5fd; --border: #361e61; --primary: #8b5cf6; --primary-txt: #ffffff; }
+  body.theme-pink { --bg: #2b0d1b; --side: #1f0813; --card: #3d1226; --text: #fdf2f8; --muted: #f9a8d4; --border: #591a37; --primary: #ec4899; --primary-txt: #ffffff; }
   * { box-sizing: border-box; }
   body { font-family: 'Tajawal', Tahoma, sans-serif; margin: 0; background: var(--bg); color: var(--text); display: flex; height: 100vh; overflow: hidden; transition: 0.3s; }
   input, select, textarea, button { font-family: 'Tajawal', Tahoma, sans-serif; }
   svg { width: 18px !important; height: 18px !important; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-
-  /* بوابة الدخول */
   #auth { position: fixed; inset: 0; background: radial-gradient(circle at top, #1e1e24 0%, #09090b 80%); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 15px; }
   .auth-box { background: #141418; border: 1px solid #27272f; padding: 34px 28px; border-radius: 22px; width: 100%; max-width: 420px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.7); color: #f8fafc; }
   .brand-logo { width: 56px; height: 56px; border-radius: 16px; background: #fff; color: #09090b; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; }
   .tabs { display: flex; background: #09090b; padding: 4px; border-radius: 12px; margin: 16px 0; border: 1px solid #27272f; }
-  .tab { flex: 1; padding: 9px; border-radius: 9px; font-size: 13px; font-weight: bold; cursor: pointer; color: #94a3b8; transition: 0.2s; }
+  .tab { flex: 1; padding: 9px; border-radius: 9px; font-size: 13px; font-weight: bold; cursor: pointer; color: #94a3b8; }
   .tab.active { background: #ffffff; color: #09090b; }
-
   input, select, textarea { width: 100%; padding: 11px 13px; margin: 6px 0; border: 1px solid var(--border); border-radius: 11px; background: var(--bg); color: var(--text); font-size: 13px; }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
-  button { width: 100%; padding: 11px 14px; background: var(--primary); color: var(--primary-txt); border: none; border-radius: 11px; cursor: pointer; font-weight: 700; font-size: 13px; margin-top: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: 0.2s; }
-  button:hover { opacity: 0.92; transform: translateY(-1px); }
+  button { width: 100%; padding: 11px 14px; background: var(--primary); color: var(--primary-txt); border: none; border-radius: 11px; cursor: pointer; font-weight: 700; font-size: 13px; margin-top: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
   .btn-sec { background: transparent; color: var(--text); border: 1px solid var(--border); }
   .btn-sm { width: auto; padding: 6px 12px; margin: 2px; font-size: 12px; border-radius: 8px; }
   .btn-del { background: #ef4444; color: #fff; border: none; }
   .btn-ok { background: #10b981; color: #fff; border: none; }
-
-  /* الهيكل الرئيسي */
   #app { display: none; width: 100%; height: 100vh; }
   .side { width: 275px; background: var(--side); border-left: 1px solid var(--border); display: flex; flex-direction: column; padding: 16px 12px; overflow-y: auto; z-index: 10; }
   .side-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
   .user-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
   .role-badge { background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.3); font-size: 11px; padding: 2px 8px; border-radius: 8px; font-weight: bold; }
-
-  .nav-item { padding: 10px 12px; margin: 3px 0; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--muted); transition: 0.2s; }
+  .nav-item { padding: 10px 12px; margin: 3px 0; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--muted); }
   .nav-item:hover { background: var(--card); color: var(--text); }
   .nav-item.active { background: var(--primary); color: var(--primary-txt); font-weight: 700; }
-  .nav-left { display: flex; align-items: center; gap: 10px; }
   .nav-cnt { background: #27272f; color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 10px; }
-
   .main-wrap { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
   .topbar { background: var(--side); border-bottom: 1px solid var(--border); padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; position: relative; }
   .themes-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -55,7 +44,6 @@
   .bell-btn { position: relative; width: 38px; height: 38px; padding: 0; margin: 0; border-radius: 11px; background: var(--card); color: var(--text); border: 1px solid var(--border); }
   .badge { position: absolute; top: -5px; left: -5px; background: #ef4444; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 10px; font-weight: bold; }
   .notif-drop { display: none; position: absolute; left: 20px; top: 54px; width: 320px; max-height: 360px; overflow-y: auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; box-shadow: 0 15px 40px rgba(0,0,0,0.4); z-index: 40; }
-
   .main { flex: 1; padding: 22px; overflow-y: auto; }
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
   .card h3 { margin: 0 0 14px 0; font-size: 17px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
@@ -71,7 +59,6 @@
 </style>
 </head>
 <body>
-
 <div id="auth">
   <div class="auth-box">
     <div class="brand-logo"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg></div>
@@ -109,11 +96,18 @@
   <div class="side">
     <div class="side-head">
       <div>
-        <div style="font-weight:800;font-size:16px;letter-spacing:0.5px;">MERIDIA HOME</div>
+        <div style="font-weight:800;font-size:16px;">MERIDIA HOME</div>
         <div style="font-size:10px;color:var(--muted);">نظام الإدارة المتكامل والأقمار الصناعية</div>
       </div>
       <div style="width:36px;height:36px;border-radius:10px;background:var(--primary);color:var(--primary-txt);display:flex;align-items:center;justify-content:center;">
         <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+      </div>
+    </div>
+    <div class="user-card">
+      <button class="btn-sm" style="width:34px;height:34px;padding:0;margin:0;" onclick="window.nav('map')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
+      <div style="text-align:left;">
+        <div id="u-name" style="font-weight:800;font-size:13px;">ENG.MOHAMEED</div>
+        <span id="u-role" class="role-badge">مدير النظام العام</span>
       </div>
     </div>
 <script type="module">
@@ -165,16 +159,15 @@
 
   window.setTheme = async (cls) => {
     document.body.className = cls;
-    if(me) await setDoc(doc(db, 'settings', 'ui'), { theme: cls }, { merge: true });
+    if(me) await setDoc(doc(db, 'settings', 'ui'), { theme: cls }, { merge: true }).catch(()=>{});
   };
 
   window.doOut = () => { if(me?.isDemo) { me = null; location.reload(); } else signOut(auth); };
 
-  window.demoLogin = async () => {
+  window.demoLogin = () => {
     me = { uid: 'demo_admin', fullName: 'ENG.MOHAMEED', username: 'admin', role: 'admin', status: 'active', isDemo: true, allowed: navItems.map(x=>x.id) };
     startSystem();
   };
-
   window.doLogin = async () => {
     document.getElementById('auth-msg').innerText = 'جاري الدخول...';
     try { await signInWithEmailAndPassword(auth, document.getElementById('u').value.trim().toLowerCase() + '@fplus.local', document.getElementById('p').value); }
@@ -186,7 +179,7 @@
     if(!u || !code || p.length < 6) { document.getElementById('auth-msg').innerText = 'أكمل البيانات وكلمة المرور 6 خانات'; return; }
     const q = await getDocs(query(collection(db, 'users'), where('username', '==', u), where('secretCode', '==', code)));
     if(q.empty) { document.getElementById('auth-msg').innerText = 'اسم المستخدم أو الكود السري غير صحيح'; return; }
-    const pre = q.docs;
+    const pre = q.docs[0];
     try {
       const c = await createUserWithEmailAndPassword(auth, u + '@fplus.local', p);
       await setDoc(doc(db, 'users', c.user.uid), { ...pre.data(), status: 'active', secretCode: '' });
@@ -251,26 +244,21 @@
   window.nav = async (id) => {
     curTab = id;
     let pendingTasks = 0;
-    try {
-      const tSnap = await getDocs(collection(db, 'tasks'));
-      pendingTasks = tSnap.docs.filter(x => !x.data().done).length;
-    } catch(e) {}
+    try { const tSnap = await getDocs(collection(db, 'tasks')); pendingTasks = tSnap.docs.filter(x => !x.data().done).length; } catch(e) {}
     const list = document.getElementById('nav-list'); list.innerHTML = '';
     navItems.forEach(item => {
       if(item.admin && me.role !== 'admin') return;
       if(me.role !== 'admin' && me.allowed && !me.allowed.includes(item.id)) return;
       const div = document.createElement('div');
       div.className = 'nav-item' + (curTab === item.id ? ' active' : '');
-      div.innerHTML = `<div class="nav-left"><span>${item.title}</span></div>${item.badge?`<span class="nav-cnt">${pendingTasks}</span>`:''}`;
+      div.innerHTML = `<span>${item.title}</span>${item.badge?`<span class="nav-cnt">${pendingTasks}</span>`:''}`;
       div.onclick = () => window.nav(item.id);
       list.appendChild(div);
     });
     try { await renderView(id); } catch(e) { document.getElementById('view').innerHTML = `<div class="card"><h3>تنبيه</h3><p>${e.message}</p></div>`; }
   };
-
   async function renderView(id) {
     const v = document.getElementById('view');
-
     if(id === 'map') {
       const lSnap = await getDocs(collection(db, 'lands'));
       let lands = []; lSnap.forEach(x => lands.push({ id: x.id, ...x.data() }));
@@ -282,146 +270,43 @@
         <div class="stat-box"><small style="color:var(--muted);">المعاملات المنجزة</small><h2 style="margin:6px 0 0 0;color:#3b82f6;">${dSnap.docs.filter(x=>x.data().status==='approved').length}</h2></div>
       </div>
       <div class="card"><h3>🗺️ الخريطة التفاعلية لمخطط الأراضي</h3>
-        <div class="land-grid">${lands.map(l => `<div class="land-card">
-          <b>قطعة رقم ${l.num}</b><br><small style="color:var(--muted);">${l.area} م² | ${l.price} ر.س</small><br>
-          <span style="display:inline-block;margin:6px 0;padding:2px 8px;border-radius:8px;font-size:11px;background:${l.status==='متاح'?'rgba(16,185,129,0.2)':'rgba(239,68,68,0.2)'};color:${l.status==='متاح'?'#10b981':'#ef4444'};">${l.status}</span>
-          ${l.status==='متاح'?`<button class="btn-sm" style="width:100%;" onclick="window.nav('book')">حجز الأرض</button>`:''}
-        </div>`).join('') || '<p>لا توجد أراضي مضافة بعد، أضفها من قسم (إدارة أراضي المطور).</p>'}</div>
+        <div class="land-grid">${lands.map(l => `<div class="land-card"><b>قطعة رقم ${l.num}</b><br><small style="color:var(--muted);">${l.area} م² | ${l.price} ر.س</small><br><span style="display:inline-block;margin:6px 0;padding:2px 8px;border-radius:8px;font-size:11px;background:${l.status==='متاح'?'rgba(16,185,129,0.2)':'rgba(239,68,68,0.2)'};color:${l.status==='متاح'?'#10b981':'#ef4444'};">${l.status}</span>${l.status==='متاح'?`<button class="btn-sm" style="width:100%;" onclick="window.nav('book')">حجز الأرض</button>`:''}</div>`).join('') || '<p>لا توجد أراضي مضافة بعد، أضفها من قسم (إدارة أراضي المطور).</p>'}</div>
       </div>`;
-    }
-
-    else if(id === 'tasks') {
+    } else if(id === 'tasks') {
       const snap = await getDocs(collection(db, 'tasks'));
-      v.innerHTML = `<div class="card"><h3>✅ المهام والمتابعة اليومية</h3>
-        <div style="display:flex;gap:8px;"><input id="tk-in" placeholder="أضف مهمة متابعة جديدة..." style="margin:0;"><button class="btn-sm" style="margin:0;" onclick="window.addTask()">إضافة</button></div>
-        <table><tr><th>المهمة</th><th>الحالة</th><th>إجراء</th></tr>
-        ${snap.docs.map(x => { const d = x.data(); return `<tr><td>${d.txt}</td><td>${d.done?'منجزة ✅':'قيد المتابعة ⏳'}</td><td><button class="btn-sm btn-ok" onclick="window.togTask('${x.id}',${!d.done})">تبديل</button><button class="btn-sm btn-del" onclick="window.delDoc('tasks','${x.id}','tasks')">حذف</button></td></tr>`; }).join('')}
-        </table></div>`;
-    }
-
-    else if(id === 'rec' || id === 'clients') {
+      v.innerHTML = `<div class="card"><h3>✅ المهام والمتابعة اليومية</h3><div style="display:flex;gap:8px;"><input id="tk-in" placeholder="أضف مهمة متابعة جديدة..." style="margin:0;"><button class="btn-sm" style="margin:0;" onclick="window.addTask()">إضافة</button></div><table><tr><th>المهمة</th><th>الحالة</th><th>إجراء</th></tr>${snap.docs.map(x => { const d = x.data(); return `<tr><td>${d.txt}</td><td>${d.done?'منجزة ✅':'قيد المتابعة ⏳'}</td><td><button class="btn-sm btn-ok" onclick="window.togTask('${x.id}',${!d.done})">تبديل</button><button class="btn-sm btn-del" onclick="window.delDoc('tasks','${x.id}','tasks')">حذف</button></td></tr>`; }).join('')}</table></div>`;
+    } else if(id === 'rec' || id === 'clients') {
       const snap = await getDocs(collection(db, 'clients'));
-      v.innerHTML = `<div class="card"><h3>👥 ${id==='rec'?'الاستقبال وفرز الحالات (14 حالة) وتوزيعها':'العملاء المستفيدون'}</h3>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;">
-          <input id="cl-n" placeholder="اسم العميل" style="margin:0;"><input id="cl-p" placeholder="رقم الجوال" style="margin:0;">
-          <select id="cl-t" style="margin:0;"><option>حالة 1: مدعوم سكني - الراجحي</option><option>حالة 2: مدعوم سكني - الأهلي</option><option>حالة 3: شراء كاش</option><option>حالة 4: تضامن عائلي</option><option>حالة 5: قطاع خاص معتمد</option></select>
-          <button class="btn-sm" style="margin:0;" onclick="window.addClient('${id}')">+ تسجيل</button>
-        </div>
-        <table><tr><th>العميل</th><th>الجوال</th><th>الفرز / الحالة</th><th>المسوق</th><th>تحكم</th></tr>
-        ${snap.docs.map(x => { const d = x.data(); return `<tr><td><b>${d.name}</b></td><td>${d.phone}</td><td>${d.type}</td><td>${d.by}</td><td><button class="btn-sm btn-del" onclick="window.delDoc('clients','${x.id}','${id}')">حذف</button></td></tr>`; }).join('')}
-        </table></div>`;
-    }
-
-    else if(id === 'book') {
-      const cSnap = await getDocs(collection(db, 'clients'));
-      const lSnap = await getDocs(collection(db, 'lands'));
-      v.innerHTML = `<div class="card"><h3>📝 حجز أرض وإرسال المعاملة للتنفيذ</h3>
-        <p style="color:var(--muted);font-size:13px;">إرفاق مستندات العميل الـ 5 وتحديد بند الإضافة لحساب عمولة 2.5%</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <div><label style="font-size:12px;">اختر العميل المستفيد *</label><select id="b-cli">${cSnap.docs.map(x=>`<option>${x.data().name}</option>`).join('') || '<option>عميل مباشر</option>'}</select></div>
-          <div><label style="font-size:12px;">الأرض المعتمدة المختارة *</label><select id="b-land">${lSnap.docs.filter(x=>x.data().status==='متاح').map(x=>`<option value="${x.id}">قطعة رقم ${x.data().num}</option>`).join('') || '<option value="">أرض خارجية</option>'}</select></div>
-        </div>
-        <input id="b-add" type="number" placeholder="مبلغ بند الإضافة (فوق السعر المحدد) - ر.س" oninput="document.getElementById('c-res').innerText=((parseFloat(this.value)||0)*0.025).toFixed(2)+' ر.س'">
-        <div style="background:var(--bg);border:1px solid var(--border);padding:12px;border-radius:12px;margin:8px 0;">
-          عمولتك المباشرة من بند الإضافة (2.5%): <b id="c-res" style="color:#10b981;font-size:16px;">0 ر.س</b> + <b>500 ر.س مكافأة تحصيل ثابتة بعد الاعتماد</b>
-        </div>
-        <p style="font-size:13px;font-weight:bold;">مرفقات العميل المطلوبة (تقبل صور JPG/PNG أو ملفات PDF / روابط):</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <input id="m1" placeholder="1- برنت سمة *"><input id="m2" placeholder="2- هوية العميل *">
-          <input id="m3" placeholder="3- تعريف بالراتب *"><input id="m4" placeholder="4- ملحقات أخرى">
-        </div>
-        <input id="m5" placeholder="5- الشيكات *">
-        <button onclick="window.saveDeal()">تأكيد حجز الأرض وإرسال للتنفيذ</button>
-      </div>`;
-    }
-
-    else if(id === 'sent' || id === 'done' || id === 'arch') {
+      v.innerHTML = `<div class="card"><h3>👥 ${id==='rec'?'الاستقبال وفرز الحالات (14 حالة) وتوزيعها':'العملاء المستفيدون'}</h3><div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;"><input id="cl-n" placeholder="اسم العميل" style="margin:0;"><input id="cl-p" placeholder="رقم الجوال" style="margin:0;"><select id="cl-t" style="margin:0;"><option>حالة 1: مدعوم سكني - الراجحي</option><option>حالة 2: مدعوم سكني - الأهلي</option><option>حالة 3: شراء كاش</option><option>حالة 4: تضامن عائلي</option><option>حالة 5: قطاع خاص معتمد</option></select><button class="btn-sm" style="margin:0;" onclick="window.addClient('${id}')">+ تسجيل</button></div><table><tr><th>العميل</th><th>الجوال</th><th>الفرز / الحالة</th><th>المسوق</th><th>تحكم</th></tr>${snap.docs.map(x => { const d = x.data(); return `<tr><td><b>${d.name}</b></td><td>${d.phone}</td><td>${d.type}</td><td>${d.by}</td><td><button class="btn-sm btn-del" onclick="window.delDoc('clients','${x.id}','${id}')">حذف</button></td></tr>`; }).join('')}</table></div>`;
+    } else if(id === 'book') {
+      const cSnap = await getDocs(collection(db, 'clients')), lSnap = await getDocs(collection(db, 'lands'));
+      v.innerHTML = `<div class="card"><h3>📝 حجز أرض وإرسال المعاملة للتنفيذ</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div><label style="font-size:12px;">اختر العميل المستفيد *</label><select id="b-cli">${cSnap.docs.map(x=>`<option>${x.data().name}</option>`).join('') || '<option>عميل مباشر</option>'}</select></div><div><label style="font-size:12px;">الأرض المعتمدة المختارة *</label><select id="b-land">${lSnap.docs.filter(x=>x.data().status==='متاح').map(x=>`<option value="${x.id}">قطعة رقم ${x.data().num}</option>`).join('') || '<option value="">أرض خارجية</option>'}</select></div></div><input id="b-add" type="number" placeholder="مبلغ بند الإضافة (فوق السعر المحدد) - ر.س" oninput="document.getElementById('c-res').innerText=((parseFloat(this.value)||0)*0.025).toFixed(2)+' ر.س'"><div style="background:var(--bg);border:1px solid var(--border);padding:12px;border-radius:12px;margin:8px 0;">عمولتك المباشرة من بند الإضافة (2.5%): <b id="c-res" style="color:#10b981;font-size:16px;">0 ر.س</b> + <b>500 ر.س مكافأة تحصيل ثابتة بعد الاعتماد</b></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><input id="m1" placeholder="1- برنت سمة *"><input id="m2" placeholder="2- هوية العميل *"><input id="m3" placeholder="3- تعريف بالراتب *"><input id="m4" placeholder="4- ملحقات أخرى"></div><input id="m5" placeholder="5- الشيكات *"><button onclick="window.saveDeal()">تأكيد حجز الأرض وإرسال للتنفيذ</button></div>`;
+    } else if(id === 'sent' || id === 'done' || id === 'arch') {
       const snap = await getDocs(collection(db, 'deals'));
       const filterSt = id === 'sent' ? 'pending' : (id === 'done' ? 'approved' : 'archived');
       const list = snap.docs.map(x=>({id:x.id,...x.data()})).filter(x => x.status === filterSt);
-      v.innerHTML = `<div class="card"><h3>📂 ${id==='sent'?'مراجعة المعاملة وإرفاق العقد والسند لأمر (قسم التنفيذ)':(id==='done'?'معاملات منجزة ومعتمدة':'الأرشيف')}</h3>
-        <table><tr><th>العميل</th><th>الأرض</th><th>بند الإضافة</th><th>العمولة الكلية</th><th>المسوق</th><th>إجراء</th></tr>
-        ${list.map(d => `<tr><td><b>${d.client}</b></td><td>${d.landName}</td><td>${d.addVal} ر.س</td><td style="color:#10b981;"><b>${d.comm} ر.س</b></td><td>${d.by}</td>
-          <td><button class="btn-sm btn-sec" onclick="window.viewDeal('${d.id}')">معاينة المرفقات الـ 5</button>
-          ${id==='sent'?`<button class="btn-sm btn-ok" onclick="window.execDeal('${d.id}')">إرفاق العقد واعتماد</button>`:''}
-          ${id==='done'?`<button class="btn-sm btn-sec" onclick="window.archDeal('${d.id}')">أرشفة</button>`:''}</td></tr>`).join('')}
-        </table></div>`;
-    }
-
-    else if(id === 'staff' || id === 'acc') {
+      v.innerHTML = `<div class="card"><h3>📂 ${id==='sent'?'مراجعة المعاملة وإرفاق العقد والسند لأمر (قسم التنفيذ)':(id==='done'?'معاملات منجزة ومعتمدة':'الأرشيف')}</h3><table><tr><th>العميل</th><th>الأرض</th><th>بند الإضافة</th><th>العمولة الكلية</th><th>المسوق</th><th>إجراء</th></tr>${list.map(d => `<tr><td><b>${d.client}</b></td><td>${d.landName}</td><td>${d.addVal} ر.س</td><td style="color:#10b981;"><b>${d.comm} ر.س</b></td><td>${d.by}</td><td><button class="btn-sm btn-sec" onclick="window.viewDeal('${d.id}')">معاينة المرفقات الـ 5</button>${id==='sent'?`<button class="btn-sm btn-ok" onclick="window.execDeal('${d.id}')">إرفاق العقد واعتماد</button>`:''}${id==='done'?`<button class="btn-sm btn-sec" onclick="window.archDeal('${d.id}')">أرشفة</button>`:''}</td></tr>`).join('')}</table></div>`;
+    } else if(id === 'staff' || id === 'acc') {
       const snap = await getDocs(collection(db, 'deals'));
       const approved = snap.docs.map(x=>x.data()).filter(x=>x.status==='approved');
       const total = approved.reduce((s,x)=>s+(x.comm||0),0);
-      v.innerHTML = `<div class="card"><h3>💰 ${id==='staff'?'تفاصيل أداء وعمولات الموظفين':'المحاسبة والتقارير المالية'}</h3>
-        <div class="stat-box" style="margin-bottom:14px;"><small>إجمالي العمولات والمكافآت المعتمدة (2.5% + 500 ر.س لكل معاملة)</small><h2 style="color:#10b981;margin:4px 0 0 0;">${total} ر.س</h2></div>
-        <table><tr><th>الموظف / المسوق</th><th>العميل المنجز</th><th>بند الإضافة</th><th>العمولة والمكافأة</th><th>العقد والسند</th></tr>
-        ${approved.map(d => `<tr><td><b>${d.by}</b></td><td>${d.client}</td><td>${d.addVal} ر.س</td><td style="color:#10b981;"><b>${d.comm} ر.س</b></td><td>${d.contract||'-'}</td></tr>`).join('')}
-        </table></div>`;
-    }
-
-    else if(id === 'wa') {
-      v.innerHTML = `<div class="card"><h3>💬 ربط واتساب الأعمال (إرسال مباشر للعملاء)</h3>
-        <input id="wa-num" placeholder="رقم جوال العميل (مثال: 9665xxxxxxxx)">
-        <textarea id="wa-msg" rows="3" placeholder="نص الرسالة للعميل..."></textarea>
-        <button class="btn-ok" onclick="window.open('https://wa.me(document.getElementById('wa-msg').value),'_blank')">إرسال عبر واتساب الآن</button>
-      </div>`;
-    }
-
-    else if(id === 'chat' || id === 'tickets') {
-      const col = id === 'chat' ? 'chats' : 'tickets';
-      const snap = await getDocs(collection(db, col));
+      v.innerHTML = `<div class="card"><h3>💰 ${id==='staff'?'تفاصيل أداء وعمولات الموظفين':'المحاسبة والتقارير المالية'}</h3><div class="stat-box" style="margin-bottom:14px;"><small>إجمالي العمولات والمكافآت المعتمدة (2.5% + 500 ر.س)</small><h2 style="color:#10b981;margin:4px 0 0 0;">${total} ر.س</h2></div><table><tr><th>الموظف</th><th>العميل المنجز</th><th>بند الإضافة</th><th>العمولة والمكافأة</th><th>العقد والسند</th></tr>${approved.map(d => `<tr><td><b>${d.by}</b></td><td>${d.client}</td><td>${d.addVal} ر.س</td><td style="color:#10b981;"><b>${d.comm} ر.س</b></td><td>${d.contract||'-'}</td></tr>`).join('')}</table></div>`;
+    } else if(id === 'wa') {
+      v.innerHTML = `<div class="card"><h3>💬 ربط واتساب الأعمال</h3><input id="wa-num" placeholder="رقم جوال العميل (9665xxxxxxxx)"><textarea id="wa-msg" rows="3" placeholder="نص الرسالة..."></textarea><button class="btn-ok" onclick="window.open('https://wa.me(document.getElementById('wa-msg').value),'_blank')">إرسال عبر واتساب</button></div>`;
+    } else if(id === 'chat' || id === 'tickets') {
+      const col = id === 'chat' ? 'chats' : 'tickets', snap = await getDocs(collection(db, col));
       let arr = []; snap.forEach(x => arr.push(x.data())); arr.sort((a,b)=>a.time-b.time);
-      v.innerHTML = `<div class="card"><h3>${id==='chat'?'💬 تواصل الفريق (شات مباشر)':'🎫 التذاكر والتحويلات الخاصة'}</h3>
-        <div style="max-height:300px;overflow-y:auto;background:var(--bg);padding:12px;border-radius:12px;margin-bottom:10px;">
-          ${arr.map(m => `<div style="margin-bottom:8px;padding:8px;background:var(--card);border-radius:10px;"><b>${m.by}:</b> ${m.txt}</div>`).join('') || '<small>لا توجد رسائل بعد</small>'}
-        </div>
-        <div style="display:flex;gap:8px;"><input id="ch-in" placeholder="اكتب رسالتك هنا..." style="margin:0;"><button class="btn-sm" style="margin:0;" onclick="window.sendMsg('${col}','${id}')">إرسال</button></div>
-      </div>`;
-    }
-
-    else if(id === 'bot') {
-      v.innerHTML = `<div class="card"><h3>🤖 بوت المعلومات والدعم الذكي</h3>
-        <p style="color:var(--muted);font-size:13px;">اسأل البوت عن نسب العمولات، شروط الحجز، أو المرفقات الـ 5 المطلوبة:</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-          <button class="btn-sm btn-sec" onclick="document.getElementById('bot-ans').innerText='العمولة المباشرة هي 2.5% من مبلغ بند الإضافة + 500 ر.س مكافأة تحصيل ثابتة بعد الاعتماد.'">كم نسبة العمولة؟</button>
-          <button class="btn-sm btn-sec" onclick="document.getElementById('bot-ans').innerText='المرفقات الـ 5 هي: 1- برنت سمة، 2- هوية العميل، 3- تعريف بالراتب، 4- الشيكات، 5- ملحقات أخرى.'">ما هي المرفقات المطلوبة؟</button>
-        </div>
-        <div id="bot-ans" style="padding:14px;background:var(--bg);border-radius:12px;font-size:14px;">مرحباً بك في مساعد MERIDIA HOME، اختر سؤالاً من الأعلى.</div>
-      </div>`;
-    }
-
-    else if(id === 'lands') {
+      v.innerHTML = `<div class="card"><h3>${id==='chat'?'💬 تواصل الفريق (شات)':'🎫 التذاكر والتحويلات الخاصة'}</h3><div style="max-height:300px;overflow-y:auto;background:var(--bg);padding:12px;border-radius:12px;margin-bottom:10px;">${arr.map(m => `<div style="margin-bottom:8px;padding:8px;background:var(--card);border-radius:10px;"><b>${m.by}:</b> ${m.txt}</div>`).join('') || '<small>لا توجد رسائل</small>'}</div><div style="display:flex;gap:8px;"><input id="ch-in" placeholder="اكتب رسالتك..." style="margin:0;"><button class="btn-sm" style="margin:0;" onclick="window.sendMsg('${col}','${id}')">إرسال</button></div></div>`;
+    } else if(id === 'bot') {
+      v.innerHTML = `<div class="card"><h3>🤖 بوت المعلومات والدعم</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;"><button class="btn-sm btn-sec" onclick="document.getElementById('bot-ans').innerText='العمولة المباشرة هي 2.5% من مبلغ بند الإضافة + 500 ر.س مكافأة تحصيل ثابتة بعد الاعتماد.'">كم نسبة العمولة؟</button><button class="btn-sm btn-sec" onclick="document.getElementById('bot-ans').innerText='المرفقات الـ 5 هي: 1- برنت سمة، 2- هوية العميل، 3- تعريف بالراتب، 4- الشيكات، 5- ملحقات أخرى.'">ما هي المرفقات المطلوبة؟</button></div><div id="bot-ans" style="padding:14px;background:var(--bg);border-radius:12px;">مرحباً بك في مساعد MERIDIA HOME، اختر سؤالاً من الأعلى.</div></div>`;
+    } else if(id === 'lands') {
       const snap = await getDocs(collection(db, 'lands'));
-      v.innerHTML = `<div class="card"><h3>🏗️ إدارة أراضي المطور</h3>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;">
-          <input id="l-num" placeholder="رقم القطعة" style="margin:0;"><input id="l-area" placeholder="المساحة م²" style="margin:0;"><input id="l-pr" placeholder="السعر ر.س" style="margin:0;">
-          <button class="btn-sm" style="margin:0;" onclick="window.addLand()">+ إضافة أرض</button>
-        </div>
-        <table><tr><th>القطعة</th><th>المساحة</th><th>السعر</th><th>الحالة</th><th>حذف</th></tr>
-        ${snap.docs.map(x => { const d = x.data(); return `<tr><td>${d.num}</td><td>${d.area}</td><td>${d.price}</td><td>${d.status}</td><td><button class="btn-sm btn-del" onclick="window.delDoc('lands','${x.id}','lands')">حذف</button></td></tr>`; }).join('')}
-        </table></div>`;
-    }
-
-    else if(id === 'perms') {
+      v.innerHTML = `<div class="card"><h3>🏗️ إدارة أراضي المطور</h3><div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;"><input id="l-num" placeholder="رقم القطعة" style="margin:0;"><input id="l-area" placeholder="المساحة م²" style="margin:0;"><input id="l-pr" placeholder="السعر ر.س" style="margin:0;"><button class="btn-sm" style="margin:0;" onclick="window.addLand()">+ إضافة أرض</button></div><table><tr><th>القطعة</th><th>المساحة</th><th>السعر</th><th>الحالة</th><th>حذف</th></tr>${snap.docs.map(x => { const d = x.data(); return `<tr><td>${d.num}</td><td>${d.area}</td><td>${d.price}</td><td>${d.status}</td><td><button class="btn-sm btn-del" onclick="window.delDoc('lands','${x.id}','lands')">حذف</button></td></tr>`; }).join('')}</table></div>`;
+    } else if(id === 'perms') {
       const snap = await getDocs(collection(db, 'users'));
-      v.innerHTML = `<div class="card"><h3>🛡️ إدارة الصلاحيات والموظفين</h3>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;margin-bottom:14px;">
-          <input id="nu-n" placeholder="الاسم" style="margin:0;"><input id="nu-u" placeholder="يوزر الدخول" style="margin:0;"><input id="nu-c" placeholder="الكود السري" style="margin:0;">
-          <button class="btn-sm" style="margin:0;" onclick="window.addStaff()">+ إضافة موظف</button>
-        </div>
-        <table><tr><th>الاسم</th><th>اليوزر</th><th>الجوال</th><th>الكود السري</th><th>تحكم</th></tr>
-        ${snap.docs.map(x => { const d = x.data(); return `<tr><td><b>${d.fullName}</b></td><td>${d.username}</td><td>${d.phone||'-'}</td><td style="color:#10b981;"><b>${d.secretCode||'-'}</b></td>
-          <td><button class="btn-sm btn-sec" onclick="window.editUserModal('${x.id}','${d.fullName}','${d.username}','${d.phone||''}','${d.secretCode||''}')">تعديل</button>
-          ${d.status==='pending'?`<button class="btn-sm btn-ok" onclick="window.actUser('${x.id}')">تفعيل</button>`:''}</td></tr>`; }).join('')}
-        </table></div>`;
-    }
-
-    else if(id === 'prof') {
-      v.innerHTML = `<div class="card"><h3>👤 الملف الشخصي وتحديث شعار المطور</h3>
-        <label style="font-size:12px;">رابط شعار المطور (صورة):</label>
-        <input id="logo-url" placeholder="الصق رابط صورة الشعار هنا">
-        <button onclick="window.saveLogo()">حفظ شعار المطور</button>
-      </div>`;
+      v.innerHTML = `<div class="card"><h3>🛡️ إدارة الصلاحيات والموظفين</h3><div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;margin-bottom:14px;"><input id="nu-n" placeholder="الاسم" style="margin:0;"><input id="nu-u" placeholder="يوزر الدخول" style="margin:0;"><input id="nu-c" placeholder="الكود السري" style="margin:0;"><button class="btn-sm" style="margin:0;" onclick="window.addStaff()">+ إضافة موظف</button></div><table><tr><th>الاسم</th><th>اليوزر</th><th>الجوال</th><th>الكود السري</th><th>تحكم</th></tr>${snap.docs.map(x => { const d = x.data(); return `<tr><td><b>${d.fullName}</b></td><td>${d.username}</td><td>${d.phone||'-'}</td><td style="color:#10b981;"><b>${d.secretCode||'-'}</b></td><td><button class="btn-sm btn-sec" onclick="window.editUserModal('${x.id}','${d.fullName}','${d.username}','${d.phone||''}','${d.secretCode||''}')">تعديل</button>${d.status==='pending'?`<button class="btn-sm btn-ok" onclick="window.actUser('${x.id}')">تفعيل</button>`:''}</td></tr>`; }).join('')}</table></div>`;
+    } else if(id === 'prof') {
+      v.innerHTML = `<div class="card"><h3>👤 الملف الشخصي وتحديث شعار المطور</h3><label style="font-size:12px;">رابط شعار المطور (صورة):</label><input id="logo-url" placeholder="الصق رابط صورة الشعار هنا"><button onclick="window.saveLogo()">حفظ شعار المطور</button></div>`;
     }
   }
 
@@ -441,28 +326,16 @@
   };
   window.viewDeal = async (id) => {
     const s = await getDoc(doc(db,'deals',id)), d = s.data();
-    document.getElementById('modal-body').innerHTML = `<h3>معاينة كافة تفاصيل ومرفقات المعاملة</h3>
-      <p><b>العميل:</b> ${d.client} | <b>الأرض:</b> ${d.landName}</p>
-      <p><b>1- برنت سمة:</b> ${d.m1}<br><b>2- هوية العميل:</b> ${d.m2}<br><b>3- تعريف بالراتب:</b> ${d.m3}<br><b>4- ملحقات أخرى:</b> ${d.m4||'-'}<br><b>5- الشيكات:</b> ${d.m5}</p>
-      <button onclick="document.getElementById('modal-box').style.display='none'">إغلاق</button>`;
+    document.getElementById('modal-body').innerHTML = `<h3>معاينة كافة تفاصيل ومرفقات المعاملة</h3><p><b>العميل:</b> ${d.client} | <b>الأرض:</b> ${d.landName}</p><p><b>1- برنت سمة:</b> ${d.m1}<br><b>2- هوية العميل:</b> ${d.m2}<br><b>3- تعريف بالراتب:</b> ${d.m3}<br><b>4- ملحقات أخرى:</b> ${d.m4||'-'}<br><b>5- الشيكات:</b> ${d.m5}</p><button onclick="document.getElementById('modal-box').style.display='none'">إغلاق</button>`;
     document.getElementById('modal-box').style.display = 'flex';
   };
-  window.execDeal = async (id) => {
-    const c = prompt('إرفاق رقم أو رابط العقد والسند لأمر لإرسالها للمحاسبة:');
-    if(!c?.trim()) return;
-    await updateDoc(doc(db,'deals',id),{status:'approved',contract:c.trim()});
-    await addNotif(`تم اعتماد معاملة وإرفاق العقد والسند (${c.trim()})`);
-    window.nav('done');
-  };
+  window.execDeal = async (id) => { const c = prompt('إرفاق رقم أو رابط العقد والسند لأمر:'); if(!c?.trim()) return; await updateDoc(doc(db,'deals',id),{status:'approved',contract:c.trim()}); await addNotif(`تم اعتماد معاملة وإرفاق العقد (${c.trim()})`); window.nav('done'); };
   window.archDeal = async (id) => { await updateDoc(doc(db,'deals',id),{status:'archived'}); window.nav('arch'); };
   window.sendMsg = async (col, tab) => { const txt = document.getElementById('ch-in').value.trim(); if(txt) { await addDoc(collection(db,col),{txt,by:me.fullName,time:Date.now()}); window.nav(tab); } };
   window.addStaff = async () => { const fullName = document.getElementById('nu-n').value.trim(), username = document.getElementById('nu-u').value.trim().toLowerCase(), secretCode = document.getElementById('nu-c').value.trim(); if(fullName && username && secretCode) { await addDoc(collection(db,'users'),{fullName,username,secretCode,role:'user',status:'pending'}); window.nav('perms'); } };
   window.actUser = async (id) => { await updateDoc(doc(db,'users',id),{status:'active'}); window.nav('perms'); };
   window.editUserModal = (id, name, user, phone, code) => {
-    document.getElementById('modal-body').innerHTML = `<h3>تعديل بيانات المستخدم</h3>
-      <label>الاسم:</label><input id="ed-n" value="${name}"><label>يوزر الدخول:</label><input id="ed-u" value="${user}">
-      <label>رقم الجوال:</label><input id="ed-p" value="${phone}"><label>الكود السري:</label><input id="ed-c" value="${code}">
-      <div style="display:flex;gap:8px;margin-top:10px;"><button onclick="window.saveUser('${id}')">حفظ التعديلات</button><button class="btn-sec" onclick="document.getElementById('modal-box').style.display='none'">إلغاء</button></div>`;
+    document.getElementById('modal-body').innerHTML = `<h3>تعديل بيانات المستخدم</h3><label>الاسم:</label><input id="ed-n" value="${name}"><label>يوزر الدخول:</label><input id="ed-u" value="${user}"><label>رقم الجوال:</label><input id="ed-p" value="${phone}"><label>الكود السري:</label><input id="ed-c" value="${code}"><div style="display:flex;gap:8px;margin-top:10px;"><button onclick="window.saveUser('${id}')">حفظ التعديلات</button><button class="btn-sec" onclick="document.getElementById('modal-box').style.display='none'">إلغاء</button></div>`;
     document.getElementById('modal-box').style.display = 'flex';
   };
   window.saveUser = async (id) => { await updateDoc(doc(db,'users',id),{fullName:document.getElementById('ed-n').value,username:document.getElementById('ed-u').value,phone:document.getElementById('ed-p').value,secretCode:document.getElementById('ed-c').value}); document.getElementById('modal-box').style.display='none'; window.nav('perms'); };
