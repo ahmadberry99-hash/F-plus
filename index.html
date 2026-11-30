@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MERIDIA HOME | نظام الإدارة المتكامل</title>
+<title>ميريديا | نظام الإدارة المتكامل والأقمار الصناعية</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjEyMCIgZmlsbD0iIzExMTExNSIvPjxwYXRoIGQ9Ik0xMTIgMzg0aDI4OE0xNDQgMzg0VjE3NmwxMjgtNjR2MjcyTTM2OCAzODRWMjI0bC05Ni00OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=">
 <link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://unpkg.com" />
+<script src="https://unpkg.com"></script>
 <style id="g-fonts"></style>
 <style>
   :root { --bg: #0a0a0c; --side: #111115; --card: #18181d; --text: #f8fafc; --muted: #94a3b8; --border: #27272f; --primary: #ffffff; --primary-txt: #09090b; }
@@ -62,7 +65,7 @@
 <div id="auth">
   <div class="auth-box">
     <div class="brand-logo"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg></div>
-    <h2 style="margin:0;letter-spacing:1px;">MERIDIA HOME</h2>
+    <h2 style="margin:0;letter-spacing:1px;">ميريديا</h2>
     <p style="margin:4px 0 0 0;font-size:12px;color:#94a3b8;">REAL ESTATE SERVICES | بوابة الدخول وتفعيل الحسابات</p>
     <div class="tabs">
       <div class="tab active" id="tab-in" onclick="window.swTab('in')">تسجيل الدخول</div>
@@ -96,7 +99,7 @@
   <div class="side">
     <div class="side-head">
       <div>
-        <div style="font-weight:800;font-size:16px;">MERIDIA HOME</div>
+        <div style="font-weight:800;font-size:17px;">ميريديا</div>
         <div style="font-size:10px;color:var(--muted);">نظام الإدارة المتكامل والأقمار الصناعية</div>
       </div>
       <div style="width:36px;height:36px;border-radius:10px;background:var(--primary);color:var(--primary-txt);display:flex;align-items:center;justify-content:center;">
@@ -113,7 +116,7 @@
     <div id="nav-list"></div>
     <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border);text-align:center;">
       <button class="btn-sec" onclick="window.doOut()" style="margin-bottom:8px;">تسجيل الخروج</button>
-      <div style="font-size:10px;color:var(--muted);">جميع الحقوق محفوظة © 2026 مريديا هوم</div>
+      <div style="font-size:10px;color:var(--muted);">جميع الحقوق محفوظة © 2026 ميريديا</div>
     </div>
   </div>
 
@@ -140,6 +143,7 @@
   </div>
 </div>
 <div class="modal" id="modal-box"><div class="card" style="width:100%;max-width:480px;max-height:90vh;overflow-y:auto;" id="modal-body"></div></div>
+
 <script type="module">
   const gf = "https://fonts.googleapis" + ".com/css2?family=Tajawal:wght@400;500;700;800&display=swap";
   document.getElementById('g-fonts').textContent = `@import url('${gf}');`;
@@ -287,8 +291,14 @@
         list.appendChild(div);
       });
     }
-    try { await renderView(id); } catch(e) { console.error(e); }
+    try {
+      const tSnap = await getDocs(collection(db, 'tasks'));
+      const b = document.getElementById('t-badge');
+      if(b) b.innerText = tSnap.docs.filter(x => !x.data().done).length;
+    } catch(e) {}
+    try { await renderView(id); } catch(e) { document.getElementById('view').innerHTML = `<div class="card"><h3>تنبيه</h3><p>${e.message}</p></div>`; }
   };
+
   async function renderView(id) {
     const v = document.getElementById('view');
     if(id === 'map') {
@@ -301,9 +311,38 @@
         <div class="stat-box"><small style="color:var(--muted);">المعاملات قيد التنفيذ</small><h2 style="margin:6px 0 0 0;color:#f59e0b;">${dSnap.docs.filter(x=>x.data().status==='pending').length}</h2></div>
         <div class="stat-box"><small style="color:var(--muted);">المعاملات المنجزة</small><h2 style="margin:6px 0 0 0;color:#3b82f6;">${dSnap.docs.filter(x=>x.data().status==='approved').length}</h2></div>
       </div>
-      <div class="card"><h3>🗺️ الخريطة التفاعلية لمخطط الأراضي</h3>
-        <div class="land-grid">${lands.map(l => `<div class="land-card"><b>قطعة رقم ${l.num}</b><br><small style="color:var(--muted);">${l.area} م² | ${l.price} ر.س</small><br><span style="display:inline-block;margin:6px 0;padding:2px 8px;border-radius:8px;font-size:11px;background:${l.status==='متاح'?'rgba(16,185,129,0.2)':'rgba(239,68,68,0.2)'};color:${l.status==='متاح'?'#10b981':'#ef4444'};">${l.status}</span>${l.status==='متاح'?`<button class="btn-sm" style="width:100%;" onclick="window.nav('book')">حجز الأرض</button>`:''}</div>`).join('') || '<p>لا توجد أراضي مضافة بعد، أضفها من قسم (إدارة أراضي المطور).</p>'}</div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <h3 style="border:none;margin:0;padding:0;">🛰️ الخريطة التفاعلية والأقمار الصناعية</h3>
+          <small style="color:var(--muted);">${me.role==='admin'?'💡 اضغط على أي موقع في الخريطة لتثبيت دبوس أرض جديدة':'اضغط على أي دبوس لعرض تفاصيل القطعة وحجزها'}</small>
+        </div>
+        <div id="sat-map" style="height:380px;width:100%;border-radius:14px;border:1px solid var(--border);z-index:1;"></div>
+      </div>
+      <div class="card"><h3>🗺️ بطاقات قطع الأراضي المعتمدة</h3>
+        <div class="land-grid">${lands.map(l => `<div class="land-card"><b>قطعة رقم ${l.num}</b><br><small style="color:var(--muted);">${l.area} م² | ${l.price} ر.س</small><br><span style="display:inline-block;margin:6px 0;padding:2px 8px;border-radius:8px;font-size:11px;background:${l.status==='متاح'?'rgba(16,185,129,0.2)':'rgba(239,68,68,0.2)'};color:${l.status==='متاح'?'#10b981':'#ef4444'};">${l.status}</span>${l.status==='متاح'?`<button class="btn-sm" style="width:100%;" onclick="window.nav('book')">حجز الأرض</button>`:''}</div>`).join('') || '<p>لا توجد أراضي مضافة بعد، أضفها بالضغط على الخريطة أو من (إدارة أراضي المطور).</p>'}</div>
       </div>`;
+
+      setTimeout(() => {
+        if(!window.L || !document.getElementById('sat-map')) return;
+        const map = L.map('sat-map').setView([21.4225, 39.8262], 13);
+        L.tileLayer('https://arcgisonline.com{z}/{y}/{x}', { attribution: 'Esri Satellite' }).addTo(map);
+        lands.forEach(l => {
+          if(l.lat && l.lng) {
+            const m = L.marker([l.lat, l.lng]).addTo(map);
+            m.bindPopup(`<div style="text-align:right;font-family:Tajawal,sans-serif;"><b>قطعة رقم ${l.num}</b><br>المساحة: ${l.area} م²<br>السعر: ${l.price} ر.س<br>الحالة: <b>${l.status}</b></div>`);
+          }
+        });
+        if(me.role === 'admin') {
+          map.on('click', async (e) => {
+            const num = prompt('إضافة أرض جديدة في هذا الموقع - أدخل رقم القطعة:');
+            if(!num || !num.trim()) return;
+            const area = prompt('المساحة (م²):', '500') || '500';
+            const price = prompt('السعر (ر.س):', '850000') || '850000';
+            await addDoc(collection(db, 'lands'), { num: num.trim(), area, price, status: 'متاح', lat: e.latlng.lat, lng: e.latlng.lng });
+            window.nav('map');
+          });
+        }
+      }, 100);
     } else if(id === 'tasks') {
       const snap = await getDocs(collection(db, 'tasks'));
       v.innerHTML = `<div class="card"><h3>✅ المهام والمتابعة اليومية</h3><div style="display:flex;gap:8px;"><input id="tk-in" placeholder="أضف مهمة متابعة جديدة..." style="margin:0;"><button class="btn-sm" style="margin:0;" onclick="window.addTask()">إضافة</button></div><table><tr><th>المهمة</th><th>الحالة</th><th>إجراء</th></tr>${snap.docs.map(x => { const d = x.data(); return `<tr><td>${d.txt}</td><td>${d.done?'منجزة ✅':'قيد المتابعة ⏳'}</td><td><button class="btn-sm btn-ok" onclick="window.togTask('${x.id}',${!d.done})">تبديل</button><button class="btn-sm btn-del" onclick="window.delDoc('tasks','${x.id}','tasks')">حذف</button></td></tr>`; }).join('')}</table></div>`;
@@ -330,7 +369,7 @@
       let arr = []; snap.forEach(x => arr.push(x.data())); arr.sort((a,b)=>a.time-b.time);
       v.innerHTML = `<div class="card"><h3>${id==='chat'?'💬 تواصل الفريق (شات)':'🎫 التذاكر والتحويلات الخاصة'}</h3><div style="max-height:300px;overflow-y:auto;background:var(--bg);padding:12px;border-radius:12px;margin-bottom:10px;">${arr.map(m => `<div style="margin-bottom:8px;padding:8px;background:var(--card);border-radius:10px;"><b>${m.by}:</b> ${m.txt}</div>`).join('') || '<small>لا توجد رسائل</small>'}</div><div style="display:flex;gap:8px;"><input id="ch-in" placeholder="اكتب رسالتك..." style="margin:0;"><button class="btn-sm" style="margin:0;" onclick="window.sendMsg('${col}','${id}')">إرسال</button></div></div>`;
     } else if(id === 'bot') {
-      v.innerHTML = `<div class="card"><h3>🤖 بوت المعلومات والدعم</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;"><button class="btn-sm btn-sec" onclick="document.getElementById('bot-ans').innerText='العمولة المباشرة هي 2.5% من مبلغ بند الإضافة + 500 ر.س مكافأة تحصيل ثابتة بعد الاعتماد.'">كم نسبة العمولة؟</button><button class="btn-sm btn-sec" onclick="document.getElementById('bot-ans').innerText='المرفقات الـ 5 هي: 1- برنت سمة، 2- هوية العميل، 3- تعريف بالراتب، 4- الشيكات، 5- ملحقات أخرى.'">ما هي المرفقات المطلوبة؟</button></div><div id="bot-ans" style="padding:14px;background:var(--bg);border-radius:12px;">مرحباً بك في مساعد MERIDIA HOME، اختر سؤالاً من الأعلى.</div></div>`;
+      v.innerHTML = `<div class="card"><h3>🤖 بوت المعلومات والدعم</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;"><button class="btn-sm btn-sec" onclick="document.getElementById('bot-ans').innerText='العمولة المباشرة هي 2.5% من مبلغ بند الإضافة + 500 ر.س مكافأة تحصيل ثابتة بعد الاعتماد.'">كم نسبة العمولة؟</button><button class="btn-sm btn-sec" onclick="document.getElementById('bot-ans').innerText='المرفقات الـ 5 هي: 1- برنت سمة، 2- هوية العميل، 3- تعريف بالراتب، 4- الشيكات، 5- ملحقات أخرى.'">ما هي المرفقات المطلوبة؟</button></div><div id="bot-ans" style="padding:14px;background:var(--bg);border-radius:12px;">مرحباً بك في مساعد ميريديا، اختر سؤالاً من الأعلى.</div></div>`;
     } else if(id === 'lands') {
       const snap = await getDocs(collection(db, 'lands'));
       v.innerHTML = `<div class="card"><h3>🏗️ إدارة أراضي المطور</h3><div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;"><input id="l-num" placeholder="رقم القطعة" style="margin:0;"><input id="l-area" placeholder="المساحة م²" style="margin:0;"><input id="l-pr" placeholder="السعر ر.س" style="margin:0;"><button class="btn-sm" style="margin:0;" onclick="window.addLand()">+ إضافة أرض</button></div><table><tr><th>القطعة</th><th>المساحة</th><th>السعر</th><th>الحالة</th><th>حذف</th></tr>${snap.docs.map(x => { const d = x.data(); return `<tr><td>${d.num}</td><td>${d.area}</td><td>${d.price}</td><td>${d.status}</td><td><button class="btn-sm btn-del" onclick="window.delDoc('lands','${x.id}','lands')">حذف</button></td></tr>`; }).join('')}</table></div>`;
