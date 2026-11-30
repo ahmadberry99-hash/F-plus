@@ -345,9 +345,10 @@
         if(!window.L || !el) return;
         el.innerHTML = '';
         const map = window.L.map('sat-map').setView([21.4225, 39.8262], 14);
-        window.L.tileLayer('https://server.arcgisonline' + '.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-          maxZoom: 19,
-          attribution: 'Esri Satellite'
+               window.L.tileLayer('https://mt1.google' + '.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+          maxZoom: 20,
+          maxNativeZoom: 19,
+          attribution: 'Satellite Map'
         }).addTo(map);
         setTimeout(() => map.invalidateSize(), 300);
 
