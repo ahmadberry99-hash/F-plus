@@ -308,25 +308,47 @@
   };
   async function renderView(id) {
     const v = document.getElementById('view');
-    if(id === 'map') {
+      if(id === 'map') {
       const lSnap = await getDocs(collection(db, 'lands'));
       let lands = []; lSnap.forEach(x => lands.push({ id: x.id, ...x.data() }));
       const dSnap = await getDocs(collection(db, 'deals'));
       v.innerHTML = `<div class="grid-4">
-        <div class="stat-box"><small style="color:var(--muted);">إجمالي الأراضي بالمخطط</small><h2 style="margin:6px 0 0 0;">${lands.length}</h2></div>
+        <div class="stat-box"><small style="color:var(--muted);">إجمالي الأراضي بالمملكة</small><h2 style="margin:6px 0 0 0;">${lands.length}</h2></div>
         <div class="stat-box"><small style="color:var(--muted);">الأراضي المتاحة</small><h2 style="margin:6px 0 0 0;color:#10b981;">${lands.filter(x=>x.status==='متاح').length}</h2></div>
         <div class="stat-box"><small style="color:var(--muted);">المعاملات قيد التنفيذ</small><h2 style="margin:6px 0 0 0;color:#f59e0b;">${dSnap.docs.filter(x=>x.data().status==='pending').length}</h2></div>
         <div class="stat-box"><small style="color:var(--muted);">المعاملات المنجزة</small><h2 style="margin:6px 0 0 0;color:#3b82f6;">${dSnap.docs.filter(x=>x.data().status==='approved').length}</h2></div>
       </div>
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-          <h3 style="border:none;margin:0;padding:0;">🛰️ الخريطة التفاعلية والأقمار الصناعية</h3>
-          <small style="color:var(--muted);">${me.role==='admin'?'💡 اضغط على أي موقع في الخريطة لتثبيت دبوس أرض جديدة':'اضغط على أي دبوس لعرض تفاصيل القطعة وحجزها'}</small>
+          <h3 style="border:none;margin:0;padding:0;">🛰️ الخريطة التفاعلية لجميع مناطق المملكة</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <select id="city-jump" style="width:auto;margin:0;padding:6px 10px;" onchange="window.jumpCity(this.value)">
+              <option value="24.5,44.5,6">🇸🇦 المملكة العربية السعودية (الكل)</option>
+              <option value="24.7136,46.6753,12">📍 منطقة الرياض</option>
+              <option value="21.4225,39.8262,13">📍 مكة المكرمة</option>
+              <option value="21.5433,39.1728,12">📍 جدة</option>
+              <option value="24.4672,39.6111,12">📍 المدينة المنورة</option>
+              <option value="26.4207,50.0888,12">📍 المنطقة الشرقية (الدمام / الخبر)</option>
+              <option value="21.2854,40.4262,13">📍 الطائف</option>
+              <option value="18.2164,42.5053,12">📍 منطقة عسير (أبها)</option>
+              <option value="28.3835,36.5662,12">📍 منطقة تبوك</option>
+              <option value="26.3260,43.9750,12">📍 منطقة القصيم (بريدة)</option>
+              <option value="27.5114,41.7208,12">📍 منطقة حائل</option>
+              <option value="16.8894,42.5706,12">📍 منطقة جازان</option>
+              <option value="17.5656,44.2289,12">📍 منطقة نجران</option>
+              <option value="20.0129,41.4677,12">📍 منطقة الباحة</option>
+              <option value="29.9697,40.2064,12">📍 منطقة الجوف (سكاكا)</option>
+              <option value="30.9843,41.0187,12">📍 الحدود الشمالية (عرعر)</option>
+            </select>
+            <input id="map-q" placeholder="ابحث عن حي أو مخطط في المملكة..." style="width:210px;margin:0;padding:6px 10px;">
+            <button class="btn-sm" style="margin:0;" onclick="window.searchMap()">بحث</button>
+          </div>
         </div>
-        <div id="sat-map" style="height:380px;width:100%;border-radius:14px;border:1px solid var(--border);z-index:1;"></div>
+        <div id="sat-map" style="height:410px;width:100%;border-radius:14px;border:1px solid var(--border);z-index:1;"></div>
+        <small style="color:var(--muted);display:block;margin-top:8px;">${me.role==='admin'?'💡 اضغط على أي موقع في أي منطقة بالمملكة لتثبيت دبوس أرض جديدة':'اضغط على أي دبوس لعرض تفاصيل القطعة وحجزها'}</small>
       </div>
       <div class="card"><h3>🗺️ بطاقات قطع الأراضي المعتمدة</h3>
-        <div class="land-grid">${lands.map(l => `<div class="land-card"><b>قطعة رقم ${l.num}</b><br><small style="color:var(--muted);">${l.area} م² | ${l.price} ر.س</small><br><span style="display:inline-block;margin:6px 0;padding:2px 8px;border-radius:8px;font-size:11px;background:${l.status==='متاح'?'rgba(16,185,129,0.2)':'rgba(239,68,68,0.2)'};color:${l.status==='متاح'?'#10b981':'#ef4444'};">${l.status}</span>${l.status==='متاح'?`<button class="btn-sm" style="width:100%;" onclick="window.nav('book')">حجز الأرض</button>`:''}</div>`).join('') || '<p>لا توجد أراضي مضافة بعد، أضفها بالضغط على الخريطة أو من (إدارة أراضي المطور).</p>'}</div>
+        <div class="land-grid">${lands.map(l => `<div class="land-card"><b>قطعة رقم ${l.num}</b><br><small style="color:var(--muted);">${l.city||''} | ${l.area} م² | ${l.price} ر.س</small><br><span style="display:inline-block;margin:6px 0;padding:2px 8px;border-radius:8px;font-size:11px;background:${l.status==='متاح'?'rgba(16,185,129,0.2)':'rgba(239,68,68,0.2)'};color:${l.status==='متاح'?'#10b981':'#ef4444'};">${l.status}</span>${l.status==='متاح'?`<button class="btn-sm" style="width:100%;" onclick="window.nav('book')">حجز الأرض</button>`:''}</div>`).join('') || '<p>لا توجد أراضي مضافة بعد، اختر المنطقة واضغط على الخريطة لتثبيت أول قطعة أرض.</p>'}</div>
       </div>`;
 
       setTimeout(async () => {
@@ -344,27 +366,38 @@
         const el = document.getElementById('sat-map');
         if(!window.L || !el) return;
         el.innerHTML = '';
-        const map = window.L.map('sat-map').setView([21.4225, 39.8262], 14);
-               window.L.tileLayer('https://mt1.google' + '.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
-          maxZoom: 20,
-          maxNativeZoom: 19,
-          attribution: 'Satellite Map'
-        }).addTo(map);
-        setTimeout(() => map.invalidateSize(), 300);
+        window.ksaMap = window.L.map('sat-map').setView([24.5, 44.5], 6);
+        window.L.tileLayer('https://mt1.google' + '.com/vt/lyrs=y&x={x}&y={y}&z={z}', { maxZoom: 20, maxNativeZoom: 19 }).addTo(window.ksaMap);
+        setTimeout(() => window.ksaMap.invalidateSize(), 300);
+
+        window.jumpCity = (val) => {
+          const [lat, lng, z] = val.split(',').map(Number);
+          window.ksaMap.setView([lat, lng], z);
+        };
+
+        window.searchMap = async () => {
+          const q = document.getElementById('map-q').value.trim();
+          if(!q) return;
+          const res = await fetch('https://nominatim.openstreetmap' + '.org/search?format=json&countrycodes=sa&q=' + encodeURIComponent(q));
+          const data = await res.json();
+          if(data && data.length) window.ksaMap.setView([parseFloat(data[0].lat), parseFloat(data[0].lon)], 15);
+          else alert('لم يتم العثور على الموقع، جرب كتابة اسم المدينة والحي');
+        };
 
         lands.forEach(l => {
           if(l.lat && l.lng) {
-            const m = window.L.marker([l.lat, l.lng]).addTo(map);
-            m.bindPopup(`<div style="text-align:right;font-family:Tajawal,sans-serif;color:#000;"><b>قطعة رقم ${l.num}</b><br>المساحة: ${l.area} م²<br>السعر: ${l.price} ر.س<br>الحالة: <b>${l.status}</b></div>`);
+            const m = window.L.marker([l.lat, l.lng]).addTo(window.ksaMap);
+            m.bindPopup(`<div style="text-align:right;font-family:Tajawal,sans-serif;color:#000;"><b>قطعة رقم ${l.num}</b><br>المنطقة/المدينة: ${l.city||'السعودية'}<br>المساحة: ${l.area} م²<br>السعر: ${l.price} ر.س<br>الحالة: <b>${l.status}</b></div>`);
           }
         });
         if(me.role === 'admin') {
-          map.on('click', async (e) => {
+          window.ksaMap.on('click', async (e) => {
             const num = prompt('إضافة أرض جديدة في هذا الموقع - أدخل رقم القطعة:');
             if(!num || !num.trim()) return;
+            const city = prompt('المدينة / الحي:', 'مكة المكرمة') || 'السعودية';
             const area = prompt('المساحة (م²):', '500') || '500';
             const price = prompt('السعر (ر.س):', '850000') || '850000';
-            await addDoc(collection(db, 'lands'), { num: num.trim(), area, price, status: 'متاح', lat: e.latlng.lat, lng: e.latlng.lng });
+            await addDoc(collection(db, 'lands'), { num: num.trim(), city: city.trim(), area, price, status: 'متاح', lat: e.latlng.lat, lng: e.latlng.lng });
             window.nav('map');
           });
         }
