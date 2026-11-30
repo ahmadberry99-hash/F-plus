@@ -148,7 +148,7 @@
   const u2 = "https://www.gstatic" + ".com/firebasejs/10.8.0/firebase-auth.js";
   const u3 = "https://www.gstatic" + ".com/firebasejs/10.8.0/firebase-firestore.js";
   const { initializeApp } = await import(u1);
-  const { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } = await import(u2);
+  const { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } = await import(u2);
   const { getFirestore, doc, setDoc, getDoc, collection, getDocs, updateDoc, deleteDoc, addDoc, query, where } = await import(u3);
 
   const app = initializeApp({
@@ -183,6 +183,10 @@
     { id: 'prof', title: 'الملف الشخصي' }
   ];
 
+  // إظهار شاشة الدخول دائماً وعدم الدخول التلقائي عند فتح التطبيق
+  document.getElementById('auth').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+
   window.swTab = (t) => {
     ['in','code','reg'].forEach(x => { document.getElementById('box-'+x).style.display = x===t?'block':'none'; document.getElementById('tab-'+x).className = x===t?'tab active':'tab'; });
     document.getElementById('auth-msg').innerText = '';
@@ -193,7 +197,12 @@
     if(me) await setDoc(doc(db, 'settings', 'ui'), { theme: cls }, { merge: true }).catch(()=>{});
   };
 
-  window.doOut = () => { if(me?.isDemo) { me = null; location.reload(); } else signOut(auth); };
+  window.doOut = async () => {
+    try { await signOut(auth); } catch(e) {}
+    me = null;
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('auth').style.display = 'flex';
+  };
 
   window.demoLogin = () => {
     me = { uid: 'demo_admin', fullName: 'ENG.MOHAMEED', username: 'admin', role: 'admin', status: 'active', isDemo: true, allowed: navItems.map(x=>x.id) };
@@ -202,8 +211,15 @@
 
   window.doLogin = async () => {
     document.getElementById('auth-msg').innerText = 'جاري الدخول...';
-    try { await signInWithEmailAndPassword(auth, document.getElementById('u').value.trim().toLowerCase() + '@fplus.local', document.getElementById('p').value); }
-    catch(e) { document.getElementById('auth-msg').innerText = 'خطأ في اسم المستخدم أو كلمة المرور'; }
+    try {
+      const cred = await signInWithEmailAndPassword(auth, document.getElementById('u').value.trim().toLowerCase() + '@fplus.local', document.getElementById('p').value);
+      const d = await getDoc(doc(db, 'users', cred.user.uid));
+      if(!d.exists()) { document.getElementById('auth-msg').innerText = 'الحساب غير مسجل في قاعدة البيانات'; return; }
+      me = { uid: cred.user.uid, ...d.data() };
+      if(me.status === 'pending') { document.getElementById('auth-msg').innerText = 'حسابك بانتظار التفعيل من الإدارة'; return; }
+      document.getElementById('auth-msg').innerText = '';
+      startSystem();
+    } catch(e) { document.getElementById('auth-msg').innerText = 'خطأ في اسم المستخدم أو كلمة المرور'; }
   };
 
   window.doActivateCode = async () => {
@@ -216,8 +232,9 @@
       const c = await createUserWithEmailAndPassword(auth, u + '@fplus.local', p);
       await setDoc(doc(db, 'users', c.user.uid), { ...pre.data(), status: 'active', secretCode: '' });
       await deleteDoc(doc(db, 'users', pre.id));
-      location.reload();
-    } catch(e) { document.getElementById('auth-msg').innerText = 'الحساب مفعل مسبقاً'; }
+      me = { uid: c.user.uid, ...pre.data(), status: 'active' };
+      startSystem();
+    } catch(e) { document.getElementById('auth-msg').innerText = 'الحساب مفعل مسبقاً، جرب تسجيل الدخول'; }
   };
 
   window.doReg = async () => {
@@ -227,18 +244,12 @@
       const c = await createUserWithEmailAndPassword(auth, u + '@fplus.local', p);
       const s = await getDocs(collection(db, 'users'));
       const adm = s.empty;
-      await setDoc(doc(db, 'users', c.user.uid), { fullName: n, phone: ph, username: u, role: adm ? 'admin' : 'user', status: adm ? 'active' : 'pending', allowed: navItems.map(x=>x.id), secretCode: '' });
-      location.reload();
+      const data = { fullName: n, phone: ph, username: u, role: adm ? 'admin' : 'user', status: adm ? 'active' : 'pending', allowed: navItems.map(x=>x.id), secretCode: '' };
+      await setDoc(doc(db, 'users', c.user.uid), data);
+      if(adm) { me = { uid: c.user.uid, ...data }; startSystem(); }
+      else { document.getElementById('auth-msg').style.color = '#10b981'; document.getElementById('auth-msg').innerText = 'تم إرسال طلبك بنجاح، بانتظار موافقة الإدارة'; }
     } catch(e) { document.getElementById('auth-msg').innerText = e.message; }
   };
-
-  onAuthStateChanged(auth, async (u) => {
-    if(!u) { document.getElementById('auth').style.display='flex'; return; }
-    const d = await getDoc(doc(db, 'users', u.uid));
-    if(!d.exists()) return;
-    me = { uid: u.uid, ...d.data() };
-    startSystem();
-  });
 
   async function startSystem() {
     document.getElementById('auth').style.display = 'none';
@@ -318,22 +329,28 @@
         <div class="land-grid">${lands.map(l => `<div class="land-card"><b>قطعة رقم ${l.num}</b><br><small style="color:var(--muted);">${l.area} م² | ${l.price} ر.س</small><br><span style="display:inline-block;margin:6px 0;padding:2px 8px;border-radius:8px;font-size:11px;background:${l.status==='متاح'?'rgba(16,185,129,0.2)':'rgba(239,68,68,0.2)'};color:${l.status==='متاح'?'#10b981':'#ef4444'};">${l.status}</span>${l.status==='متاح'?`<button class="btn-sm" style="width:100%;" onclick="window.nav('book')">حجز الأرض</button>`:''}</div>`).join('') || '<p>لا توجد أراضي مضافة بعد، أضفها بالضغط على الخريطة أو من (إدارة أراضي المطور).</p>'}</div>
       </div>`;
 
-      (async () => {
+      setTimeout(async () => {
         if(!document.getElementById('leaflet-css')) {
           const lnk = document.createElement('link'); lnk.id = 'leaflet-css'; lnk.rel = 'stylesheet';
-          lnk.href = 'https://unpkg' + '.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(lnk);
+          lnk.href = 'https://cdnjs.cloudflare' + '.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(lnk);
         }
         if(!window.L) {
           await new Promise(res => {
             const s = document.createElement('script');
-            s.src = 'https://unpkg' + '.com/leaflet@1.9.4/dist/leaflet.js';
+            s.src = 'https://cdnjs.cloudflare' + '.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
             s.onload = res; document.head.appendChild(s);
           });
         }
         const el = document.getElementById('sat-map');
         if(!window.L || !el) return;
-        const map = window.L.map('sat-map').setView([21.4225, 39.8262], 13);
-        window.L.tileLayer('https://server.arcgisonline' + '.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: 'Esri Satellite' }).addTo(map);
+        el.innerHTML = '';
+        const map = window.L.map('sat-map').setView([21.4225, 39.8262], 14);
+        window.L.tileLayer('https://server.arcgisonline' + '.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 19,
+          attribution: 'Esri Satellite'
+        }).addTo(map);
+        setTimeout(() => map.invalidateSize(), 300);
+
         lands.forEach(l => {
           if(l.lat && l.lng) {
             const m = window.L.marker([l.lat, l.lng]).addTo(map);
@@ -350,7 +367,7 @@
             window.nav('map');
           });
         }
-      })();
+      }, 200);
     } else if(id === 'tasks') {
       const snap = await getDocs(collection(db, 'tasks'));
       v.innerHTML = `<div class="card"><h3>✅ المهام والمتابعة اليومية</h3><div style="display:flex;gap:8px;"><input id="tk-in" placeholder="أضف مهمة متابعة جديدة..." style="margin:0;"><button class="btn-sm" style="margin:0;" onclick="window.addTask()">إضافة</button></div><table><tr><th>المهمة</th><th>الحالة</th><th>إجراء</th></tr>${snap.docs.map(x => { const d = x.data(); return `<tr><td>${d.txt}</td><td>${d.done?'منجزة ✅':'قيد المتابعة ⏳'}</td><td><button class="btn-sm btn-ok" onclick="window.togTask('${x.id}',${!d.done})">تبديل</button><button class="btn-sm btn-del" onclick="window.delDoc('tasks','${x.id}','tasks')">حذف</button></td></tr>`; }).join('')}</table></div>`;
