@@ -6,8 +6,6 @@
 <title>ميريديا | نظام الإدارة المتكامل والأقمار الصناعية</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjEyMCIgZmlsbD0iIzExMTExNSIvPjxwYXRoIGQ9Ik0xMTIgMzg0aDI4OE0xNDQgMzg0VjE3NmwxMjgtNjR2MjcyTTM2OCAzODRWMjI0bC05Ni00OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="https://unpkg.com" />
-<script src="https://unpkg.com"></script>
 <style id="g-fonts"></style>
 <style>
   :root { --bg: #0a0a0c; --side: #111115; --card: #18181d; --text: #f8fafc; --muted: #94a3b8; --border: #27272f; --primary: #ffffff; --primary-txt: #09090b; }
@@ -143,7 +141,6 @@
   </div>
 </div>
 <div class="modal" id="modal-box"><div class="card" style="width:100%;max-width:480px;max-height:90vh;overflow-y:auto;" id="modal-body"></div></div>
-
 <script type="module">
   const gf = "https://fonts.googleapis" + ".com/css2?family=Tajawal:wght@400;500;700;800&display=swap";
   document.getElementById('g-fonts').textContent = `@import url('${gf}');`;
@@ -298,7 +295,6 @@
     } catch(e) {}
     try { await renderView(id); } catch(e) { document.getElementById('view').innerHTML = `<div class="card"><h3>تنبيه</h3><p>${e.message}</p></div>`; }
   };
-
   async function renderView(id) {
     const v = document.getElementById('view');
     if(id === 'map') {
@@ -322,14 +318,26 @@
         <div class="land-grid">${lands.map(l => `<div class="land-card"><b>قطعة رقم ${l.num}</b><br><small style="color:var(--muted);">${l.area} م² | ${l.price} ر.س</small><br><span style="display:inline-block;margin:6px 0;padding:2px 8px;border-radius:8px;font-size:11px;background:${l.status==='متاح'?'rgba(16,185,129,0.2)':'rgba(239,68,68,0.2)'};color:${l.status==='متاح'?'#10b981':'#ef4444'};">${l.status}</span>${l.status==='متاح'?`<button class="btn-sm" style="width:100%;" onclick="window.nav('book')">حجز الأرض</button>`:''}</div>`).join('') || '<p>لا توجد أراضي مضافة بعد، أضفها بالضغط على الخريطة أو من (إدارة أراضي المطور).</p>'}</div>
       </div>`;
 
-      setTimeout(() => {
-        if(!window.L || !document.getElementById('sat-map')) return;
-        const map = L.map('sat-map').setView([21.4225, 39.8262], 13);
-        L.tileLayer('https://arcgisonline.com{z}/{y}/{x}', { attribution: 'Esri Satellite' }).addTo(map);
+      (async () => {
+        if(!document.getElementById('leaflet-css')) {
+          const lnk = document.createElement('link'); lnk.id = 'leaflet-css'; lnk.rel = 'stylesheet';
+          lnk.href = 'https://unpkg' + '.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(lnk);
+        }
+        if(!window.L) {
+          await new Promise(res => {
+            const s = document.createElement('script');
+            s.src = 'https://unpkg' + '.com/leaflet@1.9.4/dist/leaflet.js';
+            s.onload = res; document.head.appendChild(s);
+          });
+        }
+        const el = document.getElementById('sat-map');
+        if(!window.L || !el) return;
+        const map = window.L.map('sat-map').setView([21.4225, 39.8262], 13);
+        window.L.tileLayer('https://server.arcgisonline' + '.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: 'Esri Satellite' }).addTo(map);
         lands.forEach(l => {
           if(l.lat && l.lng) {
-            const m = L.marker([l.lat, l.lng]).addTo(map);
-            m.bindPopup(`<div style="text-align:right;font-family:Tajawal,sans-serif;"><b>قطعة رقم ${l.num}</b><br>المساحة: ${l.area} م²<br>السعر: ${l.price} ر.س<br>الحالة: <b>${l.status}</b></div>`);
+            const m = window.L.marker([l.lat, l.lng]).addTo(map);
+            m.bindPopup(`<div style="text-align:right;font-family:Tajawal,sans-serif;color:#000;"><b>قطعة رقم ${l.num}</b><br>المساحة: ${l.area} م²<br>السعر: ${l.price} ر.س<br>الحالة: <b>${l.status}</b></div>`);
           }
         });
         if(me.role === 'admin') {
@@ -342,7 +350,7 @@
             window.nav('map');
           });
         }
-      }, 100);
+      })();
     } else if(id === 'tasks') {
       const snap = await getDocs(collection(db, 'tasks'));
       v.innerHTML = `<div class="card"><h3>✅ المهام والمتابعة اليومية</h3><div style="display:flex;gap:8px;"><input id="tk-in" placeholder="أضف مهمة متابعة جديدة..." style="margin:0;"><button class="btn-sm" style="margin:0;" onclick="window.addTask()">إضافة</button></div><table><tr><th>المهمة</th><th>الحالة</th><th>إجراء</th></tr>${snap.docs.map(x => { const d = x.data(); return `<tr><td>${d.txt}</td><td>${d.done?'منجزة ✅':'قيد المتابعة ⏳'}</td><td><button class="btn-sm btn-ok" onclick="window.togTask('${x.id}',${!d.done})">تبديل</button><button class="btn-sm btn-del" onclick="window.delDoc('tasks','${x.id}','tasks')">حذف</button></td></tr>`; }).join('')}</table></div>`;
